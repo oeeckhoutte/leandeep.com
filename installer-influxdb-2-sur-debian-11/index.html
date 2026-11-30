@@ -78,7 +78,7 @@ version: &#39;3&#39; services: influxdb: image: influxdb:2.6-alpine restart: alw
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -93,21 +93,21 @@ version: &#39;3&#39; services: influxdb: image: influxdb:2.6-alpine restart: alw
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Installer InfluxDB 2 sur Debian 11">
-  <meta itemprop="description" content="Dans cet article très court, nous allons voir comment installer InfluxDB 2 via Docker sur Debian 11.
+	<meta itemprop="name" content="Installer InfluxDB 2 sur Debian 11">
+	<meta itemprop="description" content="Dans cet article très court, nous allons voir comment installer InfluxDB 2 via Docker sur Debian 11.
 Installation de Docker apt install docker.io curl -L &#34;https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)&#34; -o /usr/local/bin/docker-compose chmod &#43;x /usr/local/bin/docker-compose On active ensuite le service:
 systemctl enable docker systemctl start docker Installation d’InfluxDB Une fois Docker et docker-compose installés, on peut créer nos fichiers docker-compose.yml, influx.env et telegraf.conf.
 Contenu du fichier docker-compose.yml:
 version: &#39;3&#39; services: influxdb: image: influxdb:2.6-alpine restart: always env_file: - influxv2.env volumes: # Mount for influxdb data directory and configuration - influxdbv2:/var/lib/influxdb2:rw ports: - &#34;8086:8086&#34; telegraf: image: telegraf:1.25-alpine restart: always depends_on: - influxdb volumes: # Mount for telegraf config - ./telegraf.conf:/etc/telegraf/telegraf.conf:ro env_file: - influxv2.env volumes: influxdbv2: Contenu du fichier telegraf.conf:">
-  <meta itemprop="datePublished" content="2023-01-27T09:49:00+02:00">
-  <meta itemprop="dateModified" content="2023-01-27T09:49:00+02:00">
-  <meta itemprop="wordCount" content="746">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Influxdb,Timeseries">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Installer InfluxDB 2 sur Debian 11">
-  <meta name="twitter:description" content="Dans cet article très court, nous allons voir comment installer InfluxDB 2 via Docker sur Debian 11.
+	<meta itemprop="datePublished" content="2023-01-27T09:49:00+02:00">
+	<meta itemprop="dateModified" content="2023-01-27T09:49:00+02:00">
+	<meta itemprop="wordCount" content="746">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Influxdb,Timeseries">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Installer InfluxDB 2 sur Debian 11">
+	<meta name="twitter:description" content="Dans cet article très court, nous allons voir comment installer InfluxDB 2 via Docker sur Debian 11.
 Installation de Docker apt install docker.io curl -L &#34;https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)&#34; -o /usr/local/bin/docker-compose chmod &#43;x /usr/local/bin/docker-compose On active ensuite le service:
 systemctl enable docker systemctl start docker Installation d’InfluxDB Une fois Docker et docker-compose installés, on peut créer nos fichiers docker-compose.yml, influx.env et telegraf.conf.
 Contenu du fichier docker-compose.yml:
@@ -350,7 +350,8 @@ DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=mon_token_de_fou
 <p>Et voilà, il ne reste plus qu&rsquo;à exécuter cette commande:</p>
 <pre tabindex="0"><code>docker-compose up -d
 </code></pre><blockquote>
-<p>Bien sûr, même si le docker-compose contient la propriété <code>restart: always</code> permettant de démarrer les containers Docker même après un restart de Docker ou reboot de votre machine, je ne recommande pas cette config pour de la prod.</p></blockquote>
+<p>Bien sûr, même si le docker-compose contient la propriété <code>restart: always</code> permettant de démarrer les containers Docker même après un restart de Docker ou reboot de votre machine, je ne recommande pas cette config pour de la prod.</p>
+</blockquote>
 
             </div>
         </article>
@@ -424,7 +425,7 @@ DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=mon_token_de_fou
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

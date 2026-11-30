@@ -75,7 +75,7 @@ Utilisation de Blynk Créer un compte et &ldquo;skipper&rdquo; tous les quicksta
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,18 +90,18 @@ Utilisation de Blynk Créer un compte et &ldquo;skipper&rdquo; tous les quicksta
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Piloter une pompe péristaltique avec un esp8266">
-  <meta itemprop="description" content="Introduction Cet article fait suite à mon article précédent sur l’utilisation d’une board avec esp8266. Voici ici comment piloter le relai de la même board ESP12F Relay X1 V2.1 en utilisant Blynk. C’est plus une prise de notes pour partage et reminder personel pour réutilisation future.
+	<meta itemprop="name" content="Piloter une pompe péristaltique avec un esp8266">
+	<meta itemprop="description" content="Introduction Cet article fait suite à mon article précédent sur l’utilisation d’une board avec esp8266. Voici ici comment piloter le relai de la même board ESP12F Relay X1 V2.1 en utilisant Blynk. C’est plus une prise de notes pour partage et reminder personel pour réutilisation future.
 Utilisation de Blynk Créer un compte et “skipper” tous les quickstart guides et tutorials. Créer un nouveau template. Donnez lui le nom que vous souhaitez. Créer un datastream. Nommez le pompe par exemple et sélectionnez V0 comme PIN virtuel. Créer une automation. Nommez la pompe, sélectionnez le datastream que vous venez de créer et sélectionnez switch comme type d’automation. Dans web dashboard, drag and drop un switch button sur le dashboard/ grid et cliquez sur la wheel settings du switch button que vous venez de déposer. Dans les settings du switch button, sélectionnez pompe (V0) comme data stream et laissez “On value” = 1 et “Off value” = 0. Sauvegardez vos changements dans Blynk Ouvrir Arduino IDE et installer le librairie Blynk depuis la section Manage libraries. On ne va pas créer un projet Blynk from scratch. On va ouvrir un projet example Blynk. Pour ce faire, cliquez sur Fichier -&gt; Examples -&gt; Blynk -&gt; Blynk.Edgent -&gt; Edgent_ESP8266. L’IDE va ouvrir une nouvelle fenêtre avec plusieurs fichiers. Le fichier Edgent_ESP8266.ino ressemble à ceci: // Fill-in information from your Blynk Template here #define BLYNK_TEMPLATE_ID &#34;...&#34; #define BLYNK_DEVICE_NAME &#34;...&#34; #define BLYNK_FIRMWARE_VERSION &#34;0.1.0&#34; #define BLYNK_PRINT Serial //#define BLYNK_DEBUG #define APP_DEBUG // Uncomment your board, or configure a custom board in Settings.h //#define USE_SPARKFUN_BLYNK_BOARD //#define USE_NODE_MCU_BOARD //#define USE_WITTY_CLOUD_BOARD //#define USE_WEMOS_D1_MINI #include &#34;BlynkEdgent.h&#34; void setup() { Serial.begin(115200); delay(100); pinMode(PIN_RELAY, OUTPUT); BlynkEdgent.begin(); } void loop() { BlynkEdgent.run(); } Retournez dans Blynk et copier le code “Firmware configuration” depuis la section “Info” de votre template. Voici un exemple du code dont je parle: #define BLYNK_TEMPLATE_ID &#34;....&#34; #define BLYNK_DEVICE_NAME &#34;...&#34; Collez ce code à la place des lignes commentées dans votre fichier Edgent_ESP8266.ino. Ajouter la ligne suivante pour spécifier quel Pin sera utilisé sur la board. #define PIN_RELAY 5 Enfin ajouter le code suivant pour binder et intéragir avec le pin (ici 5) de la board au pin virtuel (v0). BLYNK_WRITE(V0) { if (param.asInt() == 1) { digitalWrite(PIN_RELAY, HIGH); } else { digitalWrite(PIN_RELAY, LOW); } } Code final Voici le code du fichier principal Edgent_ESP8266.ino (le seul fichier que j’ai dû modifier):">
-  <meta itemprop="datePublished" content="2022-12-12T23:10:00+00:00">
-  <meta itemprop="dateModified" content="2022-12-12T23:10:00+00:00">
-  <meta itemprop="wordCount" content="648">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="ESP,ESP32,Esp8266,Arduino">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Piloter une pompe péristaltique avec un esp8266">
-  <meta name="twitter:description" content="Introduction Cet article fait suite à mon article précédent sur l’utilisation d’une board avec esp8266. Voici ici comment piloter le relai de la même board ESP12F Relay X1 V2.1 en utilisant Blynk. C’est plus une prise de notes pour partage et reminder personel pour réutilisation future.
+	<meta itemprop="datePublished" content="2022-12-12T23:10:00+00:00">
+	<meta itemprop="dateModified" content="2022-12-12T23:10:00+00:00">
+	<meta itemprop="wordCount" content="648">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="ESP,ESP32,Esp8266,Arduino">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Piloter une pompe péristaltique avec un esp8266">
+	<meta name="twitter:description" content="Introduction Cet article fait suite à mon article précédent sur l’utilisation d’une board avec esp8266. Voici ici comment piloter le relai de la même board ESP12F Relay X1 V2.1 en utilisant Blynk. C’est plus une prise de notes pour partage et reminder personel pour réutilisation future.
 Utilisation de Blynk Créer un compte et “skipper” tous les quickstart guides et tutorials. Créer un nouveau template. Donnez lui le nom que vous souhaitez. Créer un datastream. Nommez le pompe par exemple et sélectionnez V0 comme PIN virtuel. Créer une automation. Nommez la pompe, sélectionnez le datastream que vous venez de créer et sélectionnez switch comme type d’automation. Dans web dashboard, drag and drop un switch button sur le dashboard/ grid et cliquez sur la wheel settings du switch button que vous venez de déposer. Dans les settings du switch button, sélectionnez pompe (V0) comme data stream et laissez “On value” = 1 et “Off value” = 0. Sauvegardez vos changements dans Blynk Ouvrir Arduino IDE et installer le librairie Blynk depuis la section Manage libraries. On ne va pas créer un projet Blynk from scratch. On va ouvrir un projet example Blynk. Pour ce faire, cliquez sur Fichier -&gt; Examples -&gt; Blynk -&gt; Blynk.Edgent -&gt; Edgent_ESP8266. L’IDE va ouvrir une nouvelle fenêtre avec plusieurs fichiers. Le fichier Edgent_ESP8266.ino ressemble à ceci: // Fill-in information from your Blynk Template here #define BLYNK_TEMPLATE_ID &#34;...&#34; #define BLYNK_DEVICE_NAME &#34;...&#34; #define BLYNK_FIRMWARE_VERSION &#34;0.1.0&#34; #define BLYNK_PRINT Serial //#define BLYNK_DEBUG #define APP_DEBUG // Uncomment your board, or configure a custom board in Settings.h //#define USE_SPARKFUN_BLYNK_BOARD //#define USE_NODE_MCU_BOARD //#define USE_WITTY_CLOUD_BOARD //#define USE_WEMOS_D1_MINI #include &#34;BlynkEdgent.h&#34; void setup() { Serial.begin(115200); delay(100); pinMode(PIN_RELAY, OUTPUT); BlynkEdgent.begin(); } void loop() { BlynkEdgent.run(); } Retournez dans Blynk et copier le code “Firmware configuration” depuis la section “Info” de votre template. Voici un exemple du code dont je parle: #define BLYNK_TEMPLATE_ID &#34;....&#34; #define BLYNK_DEVICE_NAME &#34;...&#34; Collez ce code à la place des lignes commentées dans votre fichier Edgent_ESP8266.ino. Ajouter la ligne suivante pour spécifier quel Pin sera utilisé sur la board. #define PIN_RELAY 5 Enfin ajouter le code suivant pour binder et intéragir avec le pin (ici 5) de la board au pin virtuel (v0). BLYNK_WRITE(V0) { if (param.asInt() == 1) { digitalWrite(PIN_RELAY, HIGH); } else { digitalWrite(PIN_RELAY, LOW); } } Code final Voici le code du fichier principal Edgent_ESP8266.ino (le seul fichier que j’ai dû modifier):">
 
 
@@ -390,7 +390,7 @@ void loop() {
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

@@ -75,7 +75,7 @@ The crates used are the following ones:
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,19 +90,19 @@ The crates used are the following ones:
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Scan Wifi networks on ESP32 using Rust">
-  <meta itemprop="description" content="In this article we are going to see how to scan Wifi networks around you.
+	<meta itemprop="name" content="Scan Wifi networks on ESP32 using Rust">
+	<meta itemprop="description" content="In this article we are going to see how to scan Wifi networks around you.
 The crates used are the following ones:
 [dependencies] log = &#34;0.4&#34; esp-idf-svc = { version = &#34;0.51&#34;, features = [&#34;critical-section&#34;, &#34;embassy-time-driver&#34;, &#34;embassy-sync&#34;] } esp-idf-hal = &#34;0.45.2&#34; use esp_idf_hal::prelude::*; use esp_idf_svc::eventloop::EspSystemEventLoop; use esp_idf_svc::nvs::EspDefaultNvsPartition; use esp_idf_svc::sys::EspError; use esp_idf_svc::wifi::{AuthMethod, BlockingWifi, ClientConfiguration, Configuration, EspWifi}; use std::thread; use std::time::Duration; fn main() -&gt; Result&lt;(), EspError&gt; { esp_idf_svc::sys::link_patches(); esp_idf_svc::log::EspLogger::initialize_default(); log::set_max_level(log::LevelFilter::Info); log::info!(&#34;Program started!&#34;); // Init needed components let peripherals = Peripherals::take().unwrap(); let nvs = EspDefaultNvsPartition::take()?; let sys_loop = EspSystemEventLoop::take()?; // Init WiFi let esp_wifi = EspWifi::new(peripherals.modem, sys_loop.clone(), Some(nvs))?; let mut wifi = BlockingWifi::wrap(esp_wifi, sys_loop)?; let wifi_config = Configuration::Client(ClientConfiguration::default()); wifi.set_configuration(&amp;wifi_config)?; wifi.start()?; println!(&#34;WiFi started in station mode&#34;); thread::sleep(Duration::from_secs(2)); // Boucle infinie pour scanner les réseaux loop { println!(&#34;\n=== Scanning WiFi networks... ===&#34;); match wifi.scan() { Ok(scan_result) =&gt; { println!(&#34;{} WiFi networks detected:&#34;, scan_result.len()); // Sort networks per signal power (stronger first) let mut networks = scan_result; networks.sort_by(|a, b| b.signal_strength.cmp(&amp;a.signal_strength)); for (i, ap) in networks.iter().enumerate() { // Convert SSID to String let ssid = if ap.ssid.is_empty() { &#34;&lt;Hidden network&gt;&#34;.to_string() } else { ap.ssid.to_string() }; // Format BSSID to MAC address let mac = format!( &#34;{:02X}:{:02X}:{:02X}:{:02X}:{:02X}:{:02X}&#34;, ap.bssid[0], ap.bssid[1], ap.bssid[2], ap.bssid[3], ap.bssid[4], ap.bssid[5] ); println!( &#34;{:2}. SSID: {:32} | Signal: {:4} dBm | Channel: {:2} | MAC: {:17} | Security: {:?}&#34;, i &#43; 1, ssid, ap.signal_strength, ap.channel, mac, auth_method_to_string(ap.auth_method) ); } } Err(e) =&gt; { println!(&#34;Error while scanning: {:?}&#34;, e); } } println!(&#34;Wait 5 seconds before next scan...&#34;); thread::sleep(Duration::from_secs(5)); } } fn auth_method_to_string(auth: Option&lt;AuthMethod&gt;) -&gt; &amp;&#39;static str { match auth { Some(AuthMethod::None) =&gt; &#34;Open&#34;, Some(AuthMethod::WEP) =&gt; &#34;WEP&#34;, Some(AuthMethod::WPA) =&gt; &#34;WPA&#34;, Some(AuthMethod::WPA2Personal) =&gt; &#34;WPA2-Personal&#34;, Some(AuthMethod::WPA3Personal) =&gt; &#34;WPA3-Personal&#34;, Some(AuthMethod::WPA2Enterprise) =&gt; &#34;WPA2-Enterprise&#34;, Some(AuthMethod::WPA2WPA3Personal) =&gt; &#34;WPA2/WPA3&#34;, None =&gt; &#34;Unknown&#34;, _ =&gt; &#34;Unknown&#34;, } }">
-  <meta itemprop="datePublished" content="2025-04-08T20:49:00+02:00">
-  <meta itemprop="dateModified" content="2025-04-08T20:49:00+02:00">
-  <meta itemprop="wordCount" content="282">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="ESP32,Rust">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Scan Wifi networks on ESP32 using Rust">
-  <meta name="twitter:description" content="In this article we are going to see how to scan Wifi networks around you.
+	<meta itemprop="datePublished" content="2025-04-08T20:49:00+02:00">
+	<meta itemprop="dateModified" content="2025-04-08T20:49:00+02:00">
+	<meta itemprop="wordCount" content="282">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="ESP32,Rust">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Scan Wifi networks on ESP32 using Rust">
+	<meta name="twitter:description" content="In this article we are going to see how to scan Wifi networks around you.
 The crates used are the following ones:
 [dependencies] log = &#34;0.4&#34; esp-idf-svc = { version = &#34;0.51&#34;, features = [&#34;critical-section&#34;, &#34;embassy-time-driver&#34;, &#34;embassy-sync&#34;] } esp-idf-hal = &#34;0.45.2&#34; use esp_idf_hal::prelude::*; use esp_idf_svc::eventloop::EspSystemEventLoop; use esp_idf_svc::nvs::EspDefaultNvsPartition; use esp_idf_svc::sys::EspError; use esp_idf_svc::wifi::{AuthMethod, BlockingWifi, ClientConfiguration, Configuration, EspWifi}; use std::thread; use std::time::Duration; fn main() -&gt; Result&lt;(), EspError&gt; { esp_idf_svc::sys::link_patches(); esp_idf_svc::log::EspLogger::initialize_default(); log::set_max_level(log::LevelFilter::Info); log::info!(&#34;Program started!&#34;); // Init needed components let peripherals = Peripherals::take().unwrap(); let nvs = EspDefaultNvsPartition::take()?; let sys_loop = EspSystemEventLoop::take()?; // Init WiFi let esp_wifi = EspWifi::new(peripherals.modem, sys_loop.clone(), Some(nvs))?; let mut wifi = BlockingWifi::wrap(esp_wifi, sys_loop)?; let wifi_config = Configuration::Client(ClientConfiguration::default()); wifi.set_configuration(&amp;wifi_config)?; wifi.start()?; println!(&#34;WiFi started in station mode&#34;); thread::sleep(Duration::from_secs(2)); // Boucle infinie pour scanner les réseaux loop { println!(&#34;\n=== Scanning WiFi networks... ===&#34;); match wifi.scan() { Ok(scan_result) =&gt; { println!(&#34;{} WiFi networks detected:&#34;, scan_result.len()); // Sort networks per signal power (stronger first) let mut networks = scan_result; networks.sort_by(|a, b| b.signal_strength.cmp(&amp;a.signal_strength)); for (i, ap) in networks.iter().enumerate() { // Convert SSID to String let ssid = if ap.ssid.is_empty() { &#34;&lt;Hidden network&gt;&#34;.to_string() } else { ap.ssid.to_string() }; // Format BSSID to MAC address let mac = format!( &#34;{:02X}:{:02X}:{:02X}:{:02X}:{:02X}:{:02X}&#34;, ap.bssid[0], ap.bssid[1], ap.bssid[2], ap.bssid[3], ap.bssid[4], ap.bssid[5] ); println!( &#34;{:2}. SSID: {:32} | Signal: {:4} dBm | Channel: {:2} | MAC: {:17} | Security: {:?}&#34;, i &#43; 1, ssid, ap.signal_strength, ap.channel, mac, auth_method_to_string(ap.auth_method) ); } } Err(e) =&gt; { println!(&#34;Error while scanning: {:?}&#34;, e); } } println!(&#34;Wait 5 seconds before next scan...&#34;); thread::sleep(Duration::from_secs(5)); } } fn auth_method_to_string(auth: Option&lt;AuthMethod&gt;) -&gt; &amp;&#39;static str { match auth { Some(AuthMethod::None) =&gt; &#34;Open&#34;, Some(AuthMethod::WEP) =&gt; &#34;WEP&#34;, Some(AuthMethod::WPA) =&gt; &#34;WPA&#34;, Some(AuthMethod::WPA2Personal) =&gt; &#34;WPA2-Personal&#34;, Some(AuthMethod::WPA3Personal) =&gt; &#34;WPA3-Personal&#34;, Some(AuthMethod::WPA2Enterprise) =&gt; &#34;WPA2-Enterprise&#34;, Some(AuthMethod::WPA2WPA3Personal) =&gt; &#34;WPA2/WPA3&#34;, None =&gt; &#34;Unknown&#34;, _ =&gt; &#34;Unknown&#34;, } }">
 
@@ -369,7 +369,7 @@ fn auth_method_to_string(auth: Option&lt;AuthMethod&gt;) -&gt; &amp;&#39;static 
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

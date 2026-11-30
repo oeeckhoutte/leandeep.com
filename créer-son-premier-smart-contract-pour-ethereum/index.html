@@ -14,6 +14,9 @@ Installation via le terminal
 npm install ganache-cli -g puis démarrage du server Ganache via la commande:
 ganache-cli -p 7545 -i 47 -l 4700000 Initialisation du projet Il est possible d&rsquo;initialiser son project avec la commande truffle init mais des boilerplates prêts à l&rsquo;emploi existent.
 mkdir amiland-shop cd amiland-shop truffle unbox pet-shop Structure du projet ├── LICENSE ├── box-img-lg.png ├── box-img-sm.png ├── bs-config.json ├── contracts │ └── Migrations.sol ├── migrations │ └── 1_initial_migration.js ├── node_modules ├── package-lock.json ├── package.json ├── src │ ├── css │ ├── fonts │ ├── images │ ├── index.html │ ├── js │ │ ├── app.js │ │ ├── bootstrap.min.js │ │ ├── truffle-contract.js │ │ └── web3.min.js │ └── pets.json ├── test └── truffle-config.js contracts/ contient le code source Solidity pour un ou plusieurs Smart contracts, ainsi que le fichier de migration Migrations.sol.
+migrations/: truffle possède un système de migration pour déployer des smarts contracts. Une migration est vue comme un smart contract particulier qui permet de suivre tous les changements réalisés.
+test/: contient à la fois les fichiers de tests pour le code JavaScript et Solidity.
+truffle-config.js: Fichier de configuration Truffle.
 " />
 <meta name="keywords" content="" />
 <meta name="robots" content="noodp" />
@@ -80,7 +83,7 @@ mkdir amiland-shop cd amiland-shop truffle unbox pet-shop Structure du projet �
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -95,29 +98,35 @@ mkdir amiland-shop cd amiland-shop truffle unbox pet-shop Structure du projet �
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Créer son premier smart contract pour Ethereum">
-  <meta itemprop="description" content="Installation des pré-requis Truffle npm install -g truffle Ganache Option 1:
+	<meta itemprop="name" content="Créer son premier smart contract pour Ethereum">
+	<meta itemprop="description" content="Installation des pré-requis Truffle npm install -g truffle Ganache Option 1:
 Rendez-vous à l’adresse http://truffleframework.com/ganache et cliquer sur le bouton “Download”.
 Option 2:
 Installation via le terminal
 npm install ganache-cli -g puis démarrage du server Ganache via la commande:
 ganache-cli -p 7545 -i 47 -l 4700000 Initialisation du projet Il est possible d’initialiser son project avec la commande truffle init mais des boilerplates prêts à l’emploi existent.
-mkdir amiland-shop cd amiland-shop truffle unbox pet-shop Structure du projet ├── LICENSE ├── box-img-lg.png ├── box-img-sm.png ├── bs-config.json ├── contracts │ └── Migrations.sol ├── migrations │ └── 1_initial_migration.js ├── node_modules ├── package-lock.json ├── package.json ├── src │ ├── css │ ├── fonts │ ├── images │ ├── index.html │ ├── js │ │ ├── app.js │ │ ├── bootstrap.min.js │ │ ├── truffle-contract.js │ │ └── web3.min.js │ └── pets.json ├── test └── truffle-config.js contracts/ contient le code source Solidity pour un ou plusieurs Smart contracts, ainsi que le fichier de migration Migrations.sol.">
-  <meta itemprop="datePublished" content="2020-09-06T09:49:00+02:00">
-  <meta itemprop="dateModified" content="2020-09-06T09:49:00+02:00">
-  <meta itemprop="wordCount" content="1222">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Solidity,Blockchain,Smart Contract,Ethereum,Truffle,Ganache">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Créer son premier smart contract pour Ethereum">
-  <meta name="twitter:description" content="Installation des pré-requis Truffle npm install -g truffle Ganache Option 1:
+mkdir amiland-shop cd amiland-shop truffle unbox pet-shop Structure du projet ├── LICENSE ├── box-img-lg.png ├── box-img-sm.png ├── bs-config.json ├── contracts │ └── Migrations.sol ├── migrations │ └── 1_initial_migration.js ├── node_modules ├── package-lock.json ├── package.json ├── src │ ├── css │ ├── fonts │ ├── images │ ├── index.html │ ├── js │ │ ├── app.js │ │ ├── bootstrap.min.js │ │ ├── truffle-contract.js │ │ └── web3.min.js │ └── pets.json ├── test └── truffle-config.js contracts/ contient le code source Solidity pour un ou plusieurs Smart contracts, ainsi que le fichier de migration Migrations.sol.
+migrations/: truffle possède un système de migration pour déployer des smarts contracts. Une migration est vue comme un smart contract particulier qui permet de suivre tous les changements réalisés.
+test/: contient à la fois les fichiers de tests pour le code JavaScript et Solidity.
+truffle-config.js: Fichier de configuration Truffle.">
+	<meta itemprop="datePublished" content="2020-09-06T09:49:00+02:00">
+	<meta itemprop="dateModified" content="2020-09-06T09:49:00+02:00">
+	<meta itemprop="wordCount" content="1222">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Solidity,Blockchain,Smart Contract,Ethereum,Truffle,Ganache">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Créer son premier smart contract pour Ethereum">
+	<meta name="twitter:description" content="Installation des pré-requis Truffle npm install -g truffle Ganache Option 1:
 Rendez-vous à l’adresse http://truffleframework.com/ganache et cliquer sur le bouton “Download”.
 Option 2:
 Installation via le terminal
 npm install ganache-cli -g puis démarrage du server Ganache via la commande:
 ganache-cli -p 7545 -i 47 -l 4700000 Initialisation du projet Il est possible d’initialiser son project avec la commande truffle init mais des boilerplates prêts à l’emploi existent.
-mkdir amiland-shop cd amiland-shop truffle unbox pet-shop Structure du projet ├── LICENSE ├── box-img-lg.png ├── box-img-sm.png ├── bs-config.json ├── contracts │ └── Migrations.sol ├── migrations │ └── 1_initial_migration.js ├── node_modules ├── package-lock.json ├── package.json ├── src │ ├── css │ ├── fonts │ ├── images │ ├── index.html │ ├── js │ │ ├── app.js │ │ ├── bootstrap.min.js │ │ ├── truffle-contract.js │ │ └── web3.min.js │ └── pets.json ├── test └── truffle-config.js contracts/ contient le code source Solidity pour un ou plusieurs Smart contracts, ainsi que le fichier de migration Migrations.sol.">
+mkdir amiland-shop cd amiland-shop truffle unbox pet-shop Structure du projet ├── LICENSE ├── box-img-lg.png ├── box-img-sm.png ├── bs-config.json ├── contracts │ └── Migrations.sol ├── migrations │ └── 1_initial_migration.js ├── node_modules ├── package-lock.json ├── package.json ├── src │ ├── css │ ├── fonts │ ├── images │ ├── index.html │ ├── js │ │ ├── app.js │ │ ├── bootstrap.min.js │ │ ├── truffle-contract.js │ │ └── web3.min.js │ └── pets.json ├── test └── truffle-config.js contracts/ contient le code source Solidity pour un ou plusieurs Smart contracts, ainsi que le fichier de migration Migrations.sol.
+migrations/: truffle possède un système de migration pour déployer des smarts contracts. Une migration est vue comme un smart contract particulier qui permet de suivre tous les changements réalisés.
+test/: contient à la fois les fichiers de tests pour le code JavaScript et Solidity.
+truffle-config.js: Fichier de configuration Truffle.">
 
 
 
@@ -221,7 +230,8 @@ mkdir amiland-shop cd amiland-shop truffle unbox pet-shop Structure du projet �
 </code></pre><br/>
 <h2 id="initialisation-du-projet">Initialisation du projet</h2>
 <blockquote>
-<p>Il est possible d&rsquo;initialiser son project avec la commande <code>truffle init</code> mais des <a href="https://www.trufflesuite.com/boxes">boilerplates</a> prêts à l&rsquo;emploi existent.</p></blockquote>
+<p>Il est possible d&rsquo;initialiser son project avec la commande <code>truffle init</code> mais des <a href="https://www.trufflesuite.com/boxes">boilerplates</a> prêts à l&rsquo;emploi existent.</p>
+</blockquote>
 <pre tabindex="0"><code>mkdir amiland-shop
 cd amiland-shop
 truffle unbox pet-shop
@@ -267,7 +277,8 @@ truffle unbox pet-shop
 </li>
 </ul>
 <blockquote>
-<p>D&rsquo;autres fichiers ont été créés avec le boilerplate. Nous ne les détaillerons pas dans cet article. Il s&rsquo;agit principalement des fichiers permettant d&rsquo;afficher un front pour notre dApp.</p></blockquote>
+<p>D&rsquo;autres fichiers ont été créés avec le boilerplate. Nous ne les détaillerons pas dans cet article. Il s&rsquo;agit principalement des fichiers permettant d&rsquo;afficher un front pour notre dApp.</p>
+</blockquote>
 <br/>
 <h2 id="smart-contract">Smart contract</h2>
 <p>Créer un fichier appelé <code>AdoptUnChien.sol</code> et ajouter le code suivant:</p>
@@ -287,16 +298,21 @@ contract AdoptUnChien {
     }
 }
 </code></pre><blockquote>
-<p>Nous avons défini la variable <code>nouveauxParents</code> qui est un tableau d&rsquo;adresse Ethereum. Les tableaux contienne un type et ont une taille fixe ou variable. Dans notre cas de notre variable le type est <code>address</code> et la longueur du tableau est <code>16</code>.</p></blockquote>
+<p>Nous avons défini la variable <code>nouveauxParents</code> qui est un tableau d&rsquo;adresse Ethereum. Les tableaux contienne un type et ont une taille fixe ou variable. Dans notre cas de notre variable le type est <code>address</code> et la longueur du tableau est <code>16</code>.</p>
+</blockquote>
 <blockquote>
-<p><code>memory</code> dans <code>address[16] memory</code> retourne la location des données d&rsquo;une variable.</p></blockquote>
+<p><code>memory</code> dans <code>address[16] memory</code> retourne la location des données d&rsquo;une variable.</p>
+</blockquote>
 <blockquote>
-<p>Le mot clé <code>view</code> dans la déclaration de la fonction <code>getNouveauxParents</code> signifie que la fonction ne va pas modifier l&rsquo;état du contrat.</p></blockquote>
+<p>Le mot clé <code>view</code> dans la déclaration de la fonction <code>getNouveauxParents</code> signifie que la fonction ne va pas modifier l&rsquo;état du contrat.</p>
+</blockquote>
 <blockquote>
-<p>La doc pour apprendre le langage Solidity est ici: <a href="https://solidity.readthedocs.io/en/v0.5.3/types.html">https://solidity.readthedocs.io/en/v0.5.3/types.html</a></p></blockquote>
+<p>La doc pour apprendre le langage Solidity est ici: <a href="https://solidity.readthedocs.io/en/v0.5.3/types.html">https://solidity.readthedocs.io/en/v0.5.3/types.html</a></p>
+</blockquote>
 <blockquote>
 <p>Le style guide est accessible ici: <a href="https://solidity.readthedocs.io/en/v0.5.3/style-guide.html">https://solidity.readthedocs.io/en/v0.5.3/style-guide.html</a> . Il est inspiré de Python: &ldquo;The structure and many of the recommendations within this style guide were taken from python’s pep8 style guide.&rdquo;
-<br/></p></blockquote>
+<br/></p>
+</blockquote>
 <h2 id="compilation">Compilation</h2>
 <pre tabindex="0"><code>truffle compile
 </code></pre><p>Si tout se passe bien, vous devriez voir quelque chose de similaire à ceci:</p>
@@ -578,7 +594,7 @@ Compiling your contracts...
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

@@ -11,6 +11,7 @@
 Setup Nix sur OSX sh &lt;(curl --proto &#39;=https&#39; --tlsv1.2 -L https://nixos.org/nix/install) source ~/.zshrc mkdir ~/.config/nix echo &#34;experimental-features = nix-command flakes&#34; &gt;&gt; ~/.config/nix/nix.conf Remarque: sur Ubuntu, l&rsquo;installer avec sh &lt;(curl --proto &#39;=https&#39; --tlsv1.2 -L https://nixos.org/nix/install) --daemon.
 Setup PG Créer un fichier nix/flake.nix dans votre repo git et ajouter le contenu suivant:
 Option 1
+{ description = &#34;Environnement de développement PostgreSQL&#34;; inputs = { nixpkgs.url = &#34;github:NixOS/nixpkgs/nixpkgs-unstable&#34;; flake-utils.url = &#34;github:numtide/flake-utils&#34;; }; outputs = { self, nixpkgs, flake-utils }: flake-utils.lib.eachDefaultSystem (system: let pkgs = import nixpkgs { inherit system; }; in { devShells.default = pkgs.mkShell { buildInputs = [ pkgs.postgresql ]; shellHook = &#39;&#39; export setup_postgres=${pkgs.postgresql}/bin/initdb &#39;&#39;; }; }); } Option 2 (avec démarrage du serveur automatique)
 " />
 <meta name="keywords" content="" />
 <meta name="robots" content="noodp" />
@@ -77,7 +78,7 @@ Option 1
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -92,23 +93,25 @@ Option 1
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Première utilisation de Nix et setup Postgres">
-  <meta itemprop="description" content="Petite précision, c’est un setup sur Mac avec processeur ARM. La version de Nix est 2.29.1.
+	<meta itemprop="name" content="Première utilisation de Nix et setup Postgres">
+	<meta itemprop="description" content="Petite précision, c’est un setup sur Mac avec processeur ARM. La version de Nix est 2.29.1.
 Setup Nix sur OSX sh &lt;(curl --proto &#39;=https&#39; --tlsv1.2 -L https://nixos.org/nix/install) source ~/.zshrc mkdir ~/.config/nix echo &#34;experimental-features = nix-command flakes&#34; &gt;&gt; ~/.config/nix/nix.conf Remarque: sur Ubuntu, l’installer avec sh &lt;(curl --proto &#39;=https&#39; --tlsv1.2 -L https://nixos.org/nix/install) --daemon.
 Setup PG Créer un fichier nix/flake.nix dans votre repo git et ajouter le contenu suivant:
-Option 1">
-  <meta itemprop="datePublished" content="2025-07-02T22:32:00+02:00">
-  <meta itemprop="dateModified" content="2025-07-02T22:32:00+02:00">
-  <meta itemprop="wordCount" content="481">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Nix,DevOps">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Première utilisation de Nix et setup Postgres">
-  <meta name="twitter:description" content="Petite précision, c’est un setup sur Mac avec processeur ARM. La version de Nix est 2.29.1.
+Option 1
+{ description = &#34;Environnement de développement PostgreSQL&#34;; inputs = { nixpkgs.url = &#34;github:NixOS/nixpkgs/nixpkgs-unstable&#34;; flake-utils.url = &#34;github:numtide/flake-utils&#34;; }; outputs = { self, nixpkgs, flake-utils }: flake-utils.lib.eachDefaultSystem (system: let pkgs = import nixpkgs { inherit system; }; in { devShells.default = pkgs.mkShell { buildInputs = [ pkgs.postgresql ]; shellHook = &#39;&#39; export setup_postgres=${pkgs.postgresql}/bin/initdb &#39;&#39;; }; }); } Option 2 (avec démarrage du serveur automatique)">
+	<meta itemprop="datePublished" content="2025-07-02T22:32:00+02:00">
+	<meta itemprop="dateModified" content="2025-07-02T22:32:00+02:00">
+	<meta itemprop="wordCount" content="481">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Nix,DevOps">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Première utilisation de Nix et setup Postgres">
+	<meta name="twitter:description" content="Petite précision, c’est un setup sur Mac avec processeur ARM. La version de Nix est 2.29.1.
 Setup Nix sur OSX sh &lt;(curl --proto &#39;=https&#39; --tlsv1.2 -L https://nixos.org/nix/install) source ~/.zshrc mkdir ~/.config/nix echo &#34;experimental-features = nix-command flakes&#34; &gt;&gt; ~/.config/nix/nix.conf Remarque: sur Ubuntu, l’installer avec sh &lt;(curl --proto &#39;=https&#39; --tlsv1.2 -L https://nixos.org/nix/install) --daemon.
 Setup PG Créer un fichier nix/flake.nix dans votre repo git et ajouter le contenu suivant:
-Option 1">
+Option 1
+{ description = &#34;Environnement de développement PostgreSQL&#34;; inputs = { nixpkgs.url = &#34;github:NixOS/nixpkgs/nixpkgs-unstable&#34;; flake-utils.url = &#34;github:numtide/flake-utils&#34;; }; outputs = { self, nixpkgs, flake-utils }: flake-utils.lib.eachDefaultSystem (system: let pkgs = import nixpkgs { inherit system; }; in { devShells.default = pkgs.mkShell { buildInputs = [ pkgs.postgresql ]; shellHook = &#39;&#39; export setup_postgres=${pkgs.postgresql}/bin/initdb &#39;&#39;; }; }); } Option 2 (avec démarrage du serveur automatique)">
 
 
 
@@ -204,7 +207,8 @@ source ~/.zshrc
 mkdir ~/.config/nix
 echo &#34;experimental-features = nix-command flakes&#34; &gt;&gt; ~/.config/nix/nix.conf
 </code></pre><blockquote>
-<p>Remarque: sur Ubuntu, l&rsquo;installer avec <code>sh &lt;(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install) --daemon</code>.</p></blockquote>
+<p>Remarque: sur Ubuntu, l&rsquo;installer avec <code>sh &lt;(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install) --daemon</code>.</p>
+</blockquote>
 <br/>
 <h2 id="setup-pg">Setup PG</h2>
 <p>Créer un fichier <code>nix/flake.nix</code> dans votre repo git et ajouter le contenu suivant:</p>
@@ -236,7 +240,8 @@ echo &#34;experimental-features = nix-command flakes&#34; &gt;&gt; ~/.config/nix
 <p><strong>Option 2 (avec démarrage du serveur automatique)</strong></p>
 <blockquote>
 <p>Chaque fois que <code>nix develop</code> sera démarré dans votre repo dans le dossier <code>nix</code>,
-le shell va s’ouvrir avec PostgreSQL installé et il va automatiquement lancer le serveur PostgreSQL (si la base est initialisée).</p></blockquote>
+le shell va s’ouvrir avec PostgreSQL installé et il va automatiquement lancer le serveur PostgreSQL (si la base est initialisée).</p>
+</blockquote>
 <pre tabindex="0"><code>{
   description = &#34;Environnement de développement PostgreSQL&#34;;
 
@@ -322,7 +327,8 @@ pg_ctl -D $PWD/var/pgdata stop
 </code></pre><blockquote>
 <p>Attention le serveur tourne en mode dev:
 <code>initdb: warning: enabling &quot;trust&quot; authentication for local connections</code>
-PostgreSQL autorise toutes les connexions locales sans mot de passe. En production, on peut modifier le fichier <code>var/pgdata/pg_hba.conf</code> et changer trust en md5 pour obliger une authentification avec mot de passe</p></blockquote>
+PostgreSQL autorise toutes les connexions locales sans mot de passe. En production, on peut modifier le fichier <code>var/pgdata/pg_hba.conf</code> et changer trust en md5 pour obliger une authentification avec mot de passe</p>
+</blockquote>
 <br/>
 <h2 id="incompatibilité-mac-m2">Incompatibilité Mac M2</h2>
 <pre tabindex="0"><code>NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1 nix develop --impure
@@ -402,7 +408,7 @@ PostgreSQL autorise toutes les connexions locales sans mot de passe. En producti
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

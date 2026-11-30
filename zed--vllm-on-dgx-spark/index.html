@@ -74,7 +74,7 @@
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -89,17 +89,17 @@
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Zed &#43; vLLM on DGX Spark">
-  <meta itemprop="description" content="Dans cet article, je partage mes notes sur l’utilisation de Zed sur OSX avec comme AI provider vLLM, Qwen 3.6 sur un Nvidia DGX spark distant privé. Mon objectif est d’avoir l’équivalent d’un petit Cursor (remplacé par Zed) avec un LLM local. Je suis en train de mettre en place un Agent qui travaille pour moi tout le temps et qui répond à toutes mes questions (via texte ou voix). Je veux pouvoir cramer autant de tokens que je veux et ne rien avoir à payer car étant très très geek, j’ai une consommation en tokens stratosphérique (malgré le fait que je code depuis depuis que j’ai l’âge de 13 ou 14 ans).">
-  <meta itemprop="datePublished" content="2026-07-01T05:23:00+00:00">
-  <meta itemprop="dateModified" content="2026-07-01T05:23:00+00:00">
-  <meta itemprop="wordCount" content="652">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="LLM,AI,Machine Learning">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Zed &#43; vLLM on DGX Spark">
-  <meta name="twitter:description" content="Dans cet article, je partage mes notes sur l’utilisation de Zed sur OSX avec comme AI provider vLLM, Qwen 3.6 sur un Nvidia DGX spark distant privé. Mon objectif est d’avoir l’équivalent d’un petit Cursor (remplacé par Zed) avec un LLM local. Je suis en train de mettre en place un Agent qui travaille pour moi tout le temps et qui répond à toutes mes questions (via texte ou voix). Je veux pouvoir cramer autant de tokens que je veux et ne rien avoir à payer car étant très très geek, j’ai une consommation en tokens stratosphérique (malgré le fait que je code depuis depuis que j’ai l’âge de 13 ou 14 ans).">
+	<meta itemprop="name" content="Zed &#43; vLLM on DGX Spark">
+	<meta itemprop="description" content="Dans cet article, je partage mes notes sur l’utilisation de Zed sur OSX avec comme AI provider vLLM, Qwen 3.6 sur un Nvidia DGX spark distant privé. Mon objectif est d’avoir l’équivalent d’un petit Cursor (remplacé par Zed) avec un LLM local. Je suis en train de mettre en place un Agent qui travaille pour moi tout le temps et qui répond à toutes mes questions (via texte ou voix). Je veux pouvoir cramer autant de tokens que je veux et ne rien avoir à payer car étant très très geek, j’ai une consommation en tokens stratosphérique (malgré le fait que je code depuis depuis que j’ai l’âge de 13 ou 14 ans).">
+	<meta itemprop="datePublished" content="2026-07-01T05:23:00+00:00">
+	<meta itemprop="dateModified" content="2026-07-01T05:23:00+00:00">
+	<meta itemprop="wordCount" content="652">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="LLM,AI,Machine Learning">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Zed &#43; vLLM on DGX Spark">
+	<meta name="twitter:description" content="Dans cet article, je partage mes notes sur l’utilisation de Zed sur OSX avec comme AI provider vLLM, Qwen 3.6 sur un Nvidia DGX spark distant privé. Mon objectif est d’avoir l’équivalent d’un petit Cursor (remplacé par Zed) avec un LLM local. Je suis en train de mettre en place un Agent qui travaille pour moi tout le temps et qui répond à toutes mes questions (via texte ou voix). Je veux pouvoir cramer autant de tokens que je veux et ne rien avoir à payer car étant très très geek, j’ai une consommation en tokens stratosphérique (malgré le fait que je code depuis depuis que j’ai l’âge de 13 ou 14 ans).">
 
 
 
@@ -191,7 +191,8 @@
                 <p>Dans cet article, je partage mes notes sur l&rsquo;utilisation de <code>Zed</code> sur OSX avec comme AI provider <code>vLLM</code>, <code>Qwen 3.6</code> sur un <code>Nvidia DGX spark</code> distant privé. Mon objectif est d&rsquo;avoir l&rsquo;équivalent d&rsquo;un petit <code>Cursor</code> (remplacé par <code>Zed</code>) avec un LLM local.
 Je suis en train de mettre en place un Agent qui travaille pour moi tout le temps et qui répond à toutes mes questions (via texte ou voix). Je veux pouvoir cramer autant de tokens que je veux et ne rien avoir à payer car étant très très geek, j&rsquo;ai une consommation en tokens stratosphérique (malgré le fait que je code depuis depuis que j&rsquo;ai l&rsquo;âge de 13 ou 14 ans).</p>
 <blockquote>
-<p>Je dis &ldquo;petit&rdquo; Cursor car au niveau des performances, j&rsquo;ai l&rsquo;impression qu&rsquo;on est pas encore au niveau de Cursor. Je viens de démarrer l&rsquo;expérimentation, au moment où j&rsquo;écris cet article, j&rsquo;ai déjà passé pas mal de temps à tester des outils et tweaker. Actuellement les perfs sont <code>Engine 000: Avg prompt throughput: 4912.0 tokens/s, Avg generation throughput: 11.9 tokens/s,</code>; ce qui dans les faits donne une vraie impression de vitesse. Moi qui utilise <code>Cursor</code> intensivement, j&rsquo;ai l&rsquo;impression qu&rsquo;on est pas encore à son niveau. Il faudrait que j&rsquo;essaye avec une énorme codebase&hellip; (Après je suis peut-être très exigent).</p></blockquote>
+<p>Je dis &ldquo;petit&rdquo; Cursor car au niveau des performances, j&rsquo;ai l&rsquo;impression qu&rsquo;on est pas encore au niveau de Cursor. Je viens de démarrer l&rsquo;expérimentation, au moment où j&rsquo;écris cet article, j&rsquo;ai déjà passé pas mal de temps à tester des outils et tweaker. Actuellement les perfs sont <code>Engine 000: Avg prompt throughput: 4912.0 tokens/s, Avg generation throughput: 11.9 tokens/s,</code>; ce qui dans les faits donne une vraie impression de vitesse. Moi qui utilise <code>Cursor</code> intensivement, j&rsquo;ai l&rsquo;impression qu&rsquo;on est pas encore à son niveau. Il faudrait que j&rsquo;essaye avec une énorme codebase&hellip; (Après je suis peut-être très exigent).</p>
+</blockquote>
 <br/>
 <p>Voici le setup:</p>
 <div class="mermaid">graph TD
@@ -228,13 +229,14 @@ docker run --rm -it \
 <p><img src="https://leandeep.com/images/spark-vllm-qwen3.6.png" alt="image"></p>
 <blockquote>
 <p><code>--max-model-len 131072</code> # 128K — bon compromis agent/coding<br/>
-<code>--max-model-len 262144</code> # 262K — natif, plus gourmand en mémoire</p></blockquote>
+<code>--max-model-len 262144</code> # 262K — natif, plus gourmand en mémoire</p>
+</blockquote>
 <p>En cas de OOM au démarrage ou à l’inférence, baisser &ndash;gpu-memory-utilization (ex. 0.80 au lieu de 0.85)</p>
 <br/>
 <h2 id="configuration-de-zed">Configuration de Zed</h2>
 <p>Pour connecter <code>Zed</code> à son LLM local, il faut configurer l&rsquo;outil via son fichier de configuration <code>vim ~/.config/zed/settings.json</code>.</p>
 <p>Example dans notre cas:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">...</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">...</span>
 </span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;language_models&#34;</span><span style="color:#960050;background-color:#1e0010">:</span> {
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;openai_compatible&#34;</span>: {
 </span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;vllm&#34;</span>: {
@@ -267,7 +269,8 @@ docker run --rm -it \
 </span></span><span style="display:flex;"><span>}<span style="color:#960050;background-color:#1e0010">,</span>
 </span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">...</span>
 </span></span></code></pre></div><blockquote>
-<p>Attention à bien aligner <code>max_tokens</code> dans les <code>settings.json</code> sur la même valeur (ex. 65536 ou 131072, ou <code>262144</code>) que celle définie dans <code>docker run</code>, sinon Zed peut croire que le contexte est plus petit que ce que vLLM accepte réellement.</p></blockquote>
+<p>Attention à bien aligner <code>max_tokens</code> dans les <code>settings.json</code> sur la même valeur (ex. 65536 ou 131072, ou <code>262144</code>) que celle définie dans <code>docker run</code>, sinon Zed peut croire que le contexte est plus petit que ce que vLLM accepte réellement.</p>
+</blockquote>
 <br/>
 <p>Le mode thinking n&rsquo;est pas activé par défaut sur le serveur.</p>
 <p>C’est ce flag qui le coupe: <code>--default-chat-template-kwargs '{&quot;enable_thinking&quot;: false}'</code></p>
@@ -387,7 +390,7 @@ cp -R all_skills ~/.agents/skills/
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

@@ -76,7 +76,7 @@ from sklearn.datasets import load_boston import pandas as pd data = load_boston(
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -91,19 +91,19 @@ from sklearn.datasets import load_boston import pandas as pd data = load_boston(
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Commandes Python de base pour faire une régression en apprentissage supervisé avec scikit">
-  <meta itemprop="description" content="Dans cet article nous allons travailler sur le dataset “Boston house prices” de scikit-learn et essayer de prédire le prix de l’immobilier. Nous allons prédire une le prix d’une maison; ce qui signifie prédire une valeur continue.
+	<meta itemprop="name" content="Commandes Python de base pour faire une régression en apprentissage supervisé avec scikit">
+	<meta itemprop="description" content="Dans cet article nous allons travailler sur le dataset “Boston house prices” de scikit-learn et essayer de prédire le prix de l’immobilier. Nous allons prédire une le prix d’une maison; ce qui signifie prédire une valeur continue.
 Le dataset ressemble à ceci:
 from sklearn.datasets import load_boston import pandas as pd data = load_boston() print(data.data.shape) print(data.target.shape) df_data = pd.DataFrame(data.data, columns=data.feature_names) df_labels = pd.DataFrame(data.target, columns=[&#39;price in $1000\&#39;s&#39;]) df_total = pd.concat([df_data, df_labels], axis=1) print(df_total.head(5)) Résultat:">
-  <meta itemprop="datePublished" content="2016-02-13T16:25:00+00:00">
-  <meta itemprop="dateModified" content="2016-02-13T16:25:00+00:00">
-  <meta itemprop="wordCount" content="723">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Machine Learning,Python">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Commandes Python de base pour faire une régression en apprentissage supervisé avec scikit">
-  <meta name="twitter:description" content="Dans cet article nous allons travailler sur le dataset “Boston house prices” de scikit-learn et essayer de prédire le prix de l’immobilier. Nous allons prédire une le prix d’une maison; ce qui signifie prédire une valeur continue.
+	<meta itemprop="datePublished" content="2016-02-13T16:25:00+00:00">
+	<meta itemprop="dateModified" content="2016-02-13T16:25:00+00:00">
+	<meta itemprop="wordCount" content="723">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Machine Learning,Python">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Commandes Python de base pour faire une régression en apprentissage supervisé avec scikit">
+	<meta name="twitter:description" content="Dans cet article nous allons travailler sur le dataset “Boston house prices” de scikit-learn et essayer de prédire le prix de l’immobilier. Nous allons prédire une le prix d’une maison; ce qui signifie prédire une valeur continue.
 Le dataset ressemble à ceci:
 from sklearn.datasets import load_boston import pandas as pd data = load_boston() print(data.data.shape) print(data.target.shape) df_data = pd.DataFrame(data.data, columns=data.feature_names) df_labels = pd.DataFrame(data.target, columns=[&#39;price in $1000\&#39;s&#39;]) df_total = pd.concat([df_data, df_labels], axis=1) print(df_total.head(5)) Résultat:">
 
@@ -226,7 +226,8 @@ print(df_total.head(5))
 3     18.7  394.63   2.94              33.4
 4     18.7  396.90   5.33              36.2
 </code></pre><blockquote>
-<p>La librairie Pandas est une librairie parfaite pour manipuler les données. Nous avons déjà parlé de cette librairie dans l&rsquo;article [article à indiquer].</p></blockquote>
+<p>La librairie Pandas est une librairie parfaite pour manipuler les données. Nous avons déjà parlé de cette librairie dans l&rsquo;article [article à indiquer].</p>
+</blockquote>
 <p>Les features CRIM, ZN, INDUS, CHAS, NOX,&hellip; ne veulent rien dire comme cela.
 Il y a un descriptif dans l&rsquo;objet data qui permet de mieux comprendre à quoi correspond ces abréviations.</p>
 <pre tabindex="0"><code>print(data.DESCR)
@@ -290,7 +291,8 @@ plt.ylabel(&#39;nombre de maisons&#39;)
 <p>A présent nous allons construire notre modèle de régression linéaire (calcul des moindres carrés) sur l&rsquo;ensemble des données.</p>
 <blockquote>
 <p>Cette méthode consiste à déterminer la droite théorique dont les coordonnées sont la moyenne arithmétique de toutes les données.
-Pour faire plus simple, c&rsquo;est la droite qui passe au plus près de tous les points de données.</p></blockquote>
+Pour faire plus simple, c&rsquo;est la droite qui passe au plus près de tous les points de données.</p>
+</blockquote>
 <pre tabindex="0"><code>from sklearn.cross_validation import train_test_split
 
 X_train, X_test, y_train, y_test = train_test_split(data.data, data.target)
@@ -406,7 +408,7 @@ print(&#34;RMS:&#34;, np.sqrt(np.mean((predicted - expected) ** 2)))
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

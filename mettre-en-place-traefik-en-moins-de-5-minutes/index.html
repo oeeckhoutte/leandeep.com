@@ -77,7 +77,7 @@ version: &#34;3.5&#34; services: traefik:d restart: alwaysd image: traefik:1.7.1
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -92,20 +92,20 @@ version: &#34;3.5&#34; services: traefik:d restart: alwaysd image: traefik:1.7.1
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Mettre en place Traefik en moins de 5 minutes">
-  <meta itemprop="description" content="Introduction Tout est dans le titre ! Dans cet article nous allons voir comment mettre en place le load balancer Traefik devant 2 applications.
+	<meta itemprop="name" content="Mettre en place Traefik en moins de 5 minutes">
+	<meta itemprop="description" content="Introduction Tout est dans le titre ! Dans cet article nous allons voir comment mettre en place le load balancer Traefik devant 2 applications.
 Nous allons déployer 2 nginx pour simuler 2 sites statiques et nous allons customiser la page d’accueil de chacun de nos Nginx avec les messages Hello world 1 et Hello world 2. On ne peut pas plus simple !
 Installtion Docker-compose Créer un fichier docker-compose.yml:
 version: &#34;3.5&#34; services: traefik:d restart: alwaysd image: traefik:1.7.10 command: --api --docker --docker.domain=app.test --logLevel=DEBUG # Enables the web UI and tells Traefik to listen to docker depends_on: # our setup relies on the 2 apps running. Trying to spin up traefik will bring up those too - &#34;app1&#34; - &#34;app2&#34; ports: - &#34;80:80&#34; # Management UI - &#34;8080:8080&#34; volumes: - /var/run/docker.sock:/var/run/docker.sock - ./traefik.toml:/etc/traefik/traefik.toml:ro networks: outside-world: internal-network: app1: image: nginx:alpine labels: - &#34;traefik.port=80&#34; - &#34;traefik.frontend.rule=Host:app1.test&#34; volumes: - ./app1/:/usr/share/nginx/html:ro networks: internal-network: # the aliases are not required, but are useful if the applications want to internally # reference each other by host name aliases: - &#34;app1.test&#34; app2: image: nginx:alpine labels: - &#34;traefik.port=80&#34; - &#34;traefik.frontend.rule=Host:app2.test&#34; volumes: - ./app2/:/usr/share/nginx/html:ro networks: internal-network: aliases: - &#34;app2.test&#34; networks: # everything that is *only* on &#34;internal network&#34; cannot talk to WAN internal-network: internal: true # add this network to a container to make it talk to the rest of the world outside-world: Contenus HTML des apps Créer 2 répertoires app1 et app2 contenant les fichiers index.html customisés.">
-  <meta itemprop="datePublished" content="2019-03-29T21:44:00+00:00">
-  <meta itemprop="dateModified" content="2019-03-29T21:44:00+00:00">
-  <meta itemprop="wordCount" content="421">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Docker,Traefik">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Mettre en place Traefik en moins de 5 minutes">
-  <meta name="twitter:description" content="Introduction Tout est dans le titre ! Dans cet article nous allons voir comment mettre en place le load balancer Traefik devant 2 applications.
+	<meta itemprop="datePublished" content="2019-03-29T21:44:00+00:00">
+	<meta itemprop="dateModified" content="2019-03-29T21:44:00+00:00">
+	<meta itemprop="wordCount" content="421">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Docker,Traefik">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Mettre en place Traefik en moins de 5 minutes">
+	<meta name="twitter:description" content="Introduction Tout est dans le titre ! Dans cet article nous allons voir comment mettre en place le load balancer Traefik devant 2 applications.
 Nous allons déployer 2 nginx pour simuler 2 sites statiques et nous allons customiser la page d’accueil de chacun de nos Nginx avec les messages Hello world 1 et Hello world 2. On ne peut pas plus simple !
 Installtion Docker-compose Créer un fichier docker-compose.yml:
 version: &#34;3.5&#34; services: traefik:d restart: alwaysd image: traefik:1.7.10 command: --api --docker --docker.domain=app.test --logLevel=DEBUG # Enables the web UI and tells Traefik to listen to docker depends_on: # our setup relies on the 2 apps running. Trying to spin up traefik will bring up those too - &#34;app1&#34; - &#34;app2&#34; ports: - &#34;80:80&#34; # Management UI - &#34;8080:8080&#34; volumes: - /var/run/docker.sock:/var/run/docker.sock - ./traefik.toml:/etc/traefik/traefik.toml:ro networks: outside-world: internal-network: app1: image: nginx:alpine labels: - &#34;traefik.port=80&#34; - &#34;traefik.frontend.rule=Host:app1.test&#34; volumes: - ./app1/:/usr/share/nginx/html:ro networks: internal-network: # the aliases are not required, but are useful if the applications want to internally # reference each other by host name aliases: - &#34;app1.test&#34; app2: image: nginx:alpine labels: - &#34;traefik.port=80&#34; - &#34;traefik.frontend.rule=Host:app2.test&#34; volumes: - ./app2/:/usr/share/nginx/html:ro networks: internal-network: aliases: - &#34;app2.test&#34; networks: # everything that is *only* on &#34;internal network&#34; cannot talk to WAN internal-network: internal: true # add this network to a container to make it talk to the rest of the world outside-world: Contenus HTML des apps Créer 2 répertoires app1 et app2 contenant les fichiers index.html customisés.">
@@ -366,7 +366,7 @@ networks:
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

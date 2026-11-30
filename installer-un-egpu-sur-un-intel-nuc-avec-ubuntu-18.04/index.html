@@ -74,7 +74,7 @@
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -89,17 +89,17 @@
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Installer un eGPU sur un Intel Nuc avec Ubuntu 18.04">
-  <meta itemprop="description" content="">
-  <meta itemprop="datePublished" content="2019-07-18T12:19:00+00:00">
-  <meta itemprop="dateModified" content="2019-07-18T12:19:00+00:00">
-  <meta itemprop="wordCount" content="1363">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Featured,Tensorflow,EGPU,Intel Nuc,Data Science,Machine Learning">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Installer un eGPU sur un Intel Nuc avec Ubuntu 18.04">
-  <meta name="twitter:description" content="">
+	<meta itemprop="name" content="Installer un eGPU sur un Intel Nuc avec Ubuntu 18.04">
+	<meta itemprop="description" content="">
+	<meta itemprop="datePublished" content="2019-07-18T12:19:00+00:00">
+	<meta itemprop="dateModified" content="2019-07-18T12:19:00+00:00">
+	<meta itemprop="wordCount" content="1363">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Featured,Tensorflow,EGPU,Intel Nuc,Data Science,Machine Learning">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Installer un eGPU sur un Intel Nuc avec Ubuntu 18.04">
+	<meta name="twitter:description" content="">
 
 
 
@@ -364,7 +364,8 @@ totalMemory: 1.95GiB freeMemory: 1.75GiB
 2019-07-19 11:08:55.467629: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1103] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 1523 MB memory) -&gt; physical GPU (device: 0, name: GeForce GTX 660 Ti, pci bus id: 0000:06:00.0, compute capability: 3.0)
 </code></pre><blockquote>
 <p>Jupyter Lab fix:
-Après avoir installé Tensorflow j&rsquo;avais un message d&rsquo;erreur m&rsquo;indiquant que la librairie <code>libcublas</code> n&rsquo;existait pas (<code>No such file or directory</code>) alors que les variables d&rsquo;environnement <code>LD_LIBRARY_PATH=/usr/local/cuda-9.0/lib64</code> et <code>PATH=$PATH:/usr/local/cuda-9.0/bin</code> étaient bien configurées. Cette erreur n&rsquo;apparaissait que dans Jupyter Lab. Partout ailleurs Tensorflow fonctionnait. J&rsquo;ai donc modifié la configuration de Jupyter Lab et ajouté l&rsquo;import manuellement. En haut du fichier <code>~/.jupyter/jupyter_notebook_config.py</code> j&rsquo;ai ajouté le code suivant:</p></blockquote>
+Après avoir installé Tensorflow j&rsquo;avais un message d&rsquo;erreur m&rsquo;indiquant que la librairie <code>libcublas</code> n&rsquo;existait pas (<code>No such file or directory</code>) alors que les variables d&rsquo;environnement <code>LD_LIBRARY_PATH=/usr/local/cuda-9.0/lib64</code> et <code>PATH=$PATH:/usr/local/cuda-9.0/bin</code> étaient bien configurées. Cette erreur n&rsquo;apparaissait que dans Jupyter Lab. Partout ailleurs Tensorflow fonctionnait. J&rsquo;ai donc modifié la configuration de Jupyter Lab et ajouté l&rsquo;import manuellement. En haut du fichier <code>~/.jupyter/jupyter_notebook_config.py</code> j&rsquo;ai ajouté le code suivant:</p>
+</blockquote>
 <pre tabindex="0"><code>import os
 c = get_config()
 os.environ[&#39;LD_LIBRARY_PATH&#39;] = &#39;/usr/local/cuda-9.0/lib64:usr/local/cuda-9.0/lib64/libcudart.so.9.0&#39;
@@ -442,7 +443,7 @@ c.Spawner.env.update(&#39;LD_LIBRARY_PATH&#39;)
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

@@ -75,7 +75,7 @@ use esp_idf_hal::delay::FreeRtos; use esp_idf_hal::gpio::PinDriver; use esp_idf_
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,19 +90,19 @@ use esp_idf_hal::delay::FreeRtos; use esp_idf_hal::gpio::PinDriver; use esp_idf_
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Switch on a LED using Rust when a button is pushed on ESP32">
-  <meta itemprop="description" content="The idea of this article is to explore how to switch on a LED when a push button is pressed. Once it is release the LED is switched off.
+	<meta itemprop="name" content="Switch on a LED using Rust when a button is pushed on ESP32">
+	<meta itemprop="description" content="The idea of this article is to explore how to switch on a LED when a push button is pressed. Once it is release the LED is switched off.
 Prerequisites [dependencies] log = &#34;0.4&#34; esp-idf-svc = { version = &#34;0.51&#34;, features = [&#34;critical-section&#34;, &#34;embassy-time-driver&#34;, &#34;embassy-sync&#34;] } esp-idf-hal = &#34;0.45.2&#34; Code Now update main.rs and add this code:
 use esp_idf_hal::delay::FreeRtos; use esp_idf_hal::gpio::PinDriver; use esp_idf_hal::peripherals::Peripherals; fn main() -&gt; ! { esp_idf_svc::sys::link_patches(); // Bind the log crate to the ESP Logging facilities esp_idf_svc::log::EspLogger::initialize_default(); log::info!(&#34;Starting program...&#34;); // Get ESP-IDF peripherals let peripherals = Peripherals::take().unwrap(); let pins = peripherals.pins; let mut led = PinDriver::output(pins.gpio2).unwrap(); let button = PinDriver::input(pins.gpio35).unwrap(); loop { if button.is_high() { log::info!(&#34;Switch ON&#34;); led.set_high().unwrap(); // Switch ON LED } else { log::info!(&#34;Switch OFF&#34;); led.set_low().unwrap(); // Switch OFF LED } FreeRtos::delay_ms(100u32); } } Build and Run cargo build espflash flash target/xtensa-esp32-espidf/debug/blink --monitor">
-  <meta itemprop="datePublished" content="2025-03-28T14:49:00+02:00">
-  <meta itemprop="dateModified" content="2025-03-28T14:49:00+02:00">
-  <meta itemprop="wordCount" content="138">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Rust,ESP32">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Switch on a LED using Rust when a button is pushed on ESP32">
-  <meta name="twitter:description" content="The idea of this article is to explore how to switch on a LED when a push button is pressed. Once it is release the LED is switched off.
+	<meta itemprop="datePublished" content="2025-03-28T14:49:00+02:00">
+	<meta itemprop="dateModified" content="2025-03-28T14:49:00+02:00">
+	<meta itemprop="wordCount" content="138">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Rust,ESP32">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Switch on a LED using Rust when a button is pushed on ESP32">
+	<meta name="twitter:description" content="The idea of this article is to explore how to switch on a LED when a push button is pressed. Once it is release the LED is switched off.
 Prerequisites [dependencies] log = &#34;0.4&#34; esp-idf-svc = { version = &#34;0.51&#34;, features = [&#34;critical-section&#34;, &#34;embassy-time-driver&#34;, &#34;embassy-sync&#34;] } esp-idf-hal = &#34;0.45.2&#34; Code Now update main.rs and add this code:
 use esp_idf_hal::delay::FreeRtos; use esp_idf_hal::gpio::PinDriver; use esp_idf_hal::peripherals::Peripherals; fn main() -&gt; ! { esp_idf_svc::sys::link_patches(); // Bind the log crate to the ESP Logging facilities esp_idf_svc::log::EspLogger::initialize_default(); log::info!(&#34;Starting program...&#34;); // Get ESP-IDF peripherals let peripherals = Peripherals::take().unwrap(); let pins = peripherals.pins; let mut led = PinDriver::output(pins.gpio2).unwrap(); let button = PinDriver::input(pins.gpio35).unwrap(); loop { if button.is_high() { log::info!(&#34;Switch ON&#34;); led.set_high().unwrap(); // Switch ON LED } else { log::info!(&#34;Switch OFF&#34;); led.set_low().unwrap(); // Switch OFF LED } FreeRtos::delay_ms(100u32); } } Build and Run cargo build espflash flash target/xtensa-esp32-espidf/debug/blink --monitor">
 
@@ -312,7 +312,7 @@ espflash flash target/xtensa-esp32-espidf/debug/blink --monitor
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

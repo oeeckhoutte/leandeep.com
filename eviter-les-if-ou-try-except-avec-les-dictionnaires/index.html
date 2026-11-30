@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="author"
+  content="Olivier Eeckhoutte">
+<meta name="description"
+  content="Manipuler des dictionnaires Python est facile. Pour les transformer on peut utiliser des dict comprehension. Par exemple, pour inverser un dictionnaire on peut le faire en une ligne de code.
+prenoms = {&#39;titi&#39;: 1, &#39;tata&#39;: 2, &#39;toto&#39;: 3} invert_prenoms = {v: k for k, v in prenoms.iteritems()} print(invert_prenoms) {1: &#39;titi&#39;, 2: &#39;tata&#39;, 3: &#39;toto&#39;} Pour sélectionner une valeur à partir d&rsquo;une clé, on peut
+soit tester si une clé existe dans le dict ou catcher l&rsquo;exception KeyError avec try/except ou on peut utiliser un defaultdict, ce qui permet d&rsquo;avoir du code plus propre, et plus facilement testable. Anti-pattern (Pas bien!) &gt;&gt;&gt; prenom_occurrences = {&#39;titi&#39;: [], &#39;tata&#39;: []} &gt;&gt;&gt; prenom_occurrences[&#39;toto&#39;] KeyError: &#39;toto&#39; # Option 1 &gt;&gt;&gt; if &#39;toto&#39; not in prenom_occurrences: prenom_occurrences[&#39;c&#39;] = [] &gt;&gt;&gt; prenom_occurrences[&#39;toto&#39;] [] # Option 2 &gt;&gt;&gt; try: print(prenom_occurrences[&#39;tutu&#39;]) except: print(&#34;There is no character &#39;tutu&#39; in the string&#34;) Bonne pratique (Bien!) Utiliser defaultdict du module collections.
+" />
+<meta name="keywords" content="" />
+<meta name="robots" content="noodp" />
+<meta name="theme-color" content="#252627" />
+
+<link rel="canonical" href="https://leandeep.com/eviter-les-if-ou-try-except-avec-les-dictionnaires/" />
+
+
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+  #app {
+    display: none;
+    border-radius: 10px;
+    box-shadow: 2px 5px 12px -1px rgba(0, 0, 0, 0.56);
+    padding: 20px;
+    background-color: white;
+    max-width: 500px;
+    margin: 15px auto;
+    text-align: center;
+    min-height: 500px;
+  }
+
+  #app input {
+    margin: 0 auto;
+    float: none;
+    width: 100%;
+    max-width: 300px;
+    padding: 5px 10px;
+    border: 2px solid black;
+  }
+
+  #app ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  #app li {
+    text-align: left;
+    padding: 5px 10px;
+    width: 100%;
+    max-width: 280px;
+    margin: 1px auto;
+    background-color: white;
+    border: 1px solid black;
+    list-style: none;
+  }
+</style>
+
+
+
+
+<title>
+  
+  Eviter les if ou try/except avec les dictionnaires :: Lean Deep Tech blog 
+  
+</title>
+
+
+
+<link href="//cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.2.1/css/flag-icon.min.css" rel="stylesheet"
+  type="text/css">
+
+
+
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
+
+
+
+
+    <link rel="apple-touch-icon" sizes="180x180" href="https://leandeep.com/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://leandeep.com/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://leandeep.com/favicon-16x16.png">
+    <link rel="manifest" href="https://leandeep.com/site.webmanifest">
+    <link rel="mask-icon" href="https://leandeep.com/safari-pinned-tab.svg" color="#252627">
+    <link rel="shortcut icon" href="https://leandeep.com/favicon.ico">
+    <meta name="msapplication-TileColor" content="#252627">
+    <meta name="theme-color" content="#252627">
+
+
+	<meta itemprop="name" content="Eviter les if ou try/except avec les dictionnaires">
+	<meta itemprop="description" content="Manipuler des dictionnaires Python est facile. Pour les transformer on peut utiliser des dict comprehension. Par exemple, pour inverser un dictionnaire on peut le faire en une ligne de code.
+prenoms = {&#39;titi&#39;: 1, &#39;tata&#39;: 2, &#39;toto&#39;: 3} invert_prenoms = {v: k for k, v in prenoms.iteritems()} print(invert_prenoms) {1: &#39;titi&#39;, 2: &#39;tata&#39;, 3: &#39;toto&#39;} Pour sélectionner une valeur à partir d’une clé, on peut
+soit tester si une clé existe dans le dict ou catcher l’exception KeyError avec try/except ou on peut utiliser un defaultdict, ce qui permet d’avoir du code plus propre, et plus facilement testable. Anti-pattern (Pas bien!) &gt;&gt;&gt; prenom_occurrences = {&#39;titi&#39;: [], &#39;tata&#39;: []} &gt;&gt;&gt; prenom_occurrences[&#39;toto&#39;] KeyError: &#39;toto&#39; # Option 1 &gt;&gt;&gt; if &#39;toto&#39; not in prenom_occurrences: prenom_occurrences[&#39;c&#39;] = [] &gt;&gt;&gt; prenom_occurrences[&#39;toto&#39;] [] # Option 2 &gt;&gt;&gt; try: print(prenom_occurrences[&#39;tutu&#39;]) except: print(&#34;There is no character &#39;tutu&#39; in the string&#34;) Bonne pratique (Bien!) Utiliser defaultdict du module collections.">
+	<meta itemprop="datePublished" content="2020-01-16T01:20:04-07:00">
+	<meta itemprop="dateModified" content="2020-01-16T01:20:04-07:00">
+	<meta itemprop="wordCount" content="178">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Python,Tips,Python_tips">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Eviter les if ou try/except avec les dictionnaires">
+	<meta name="twitter:description" content="Manipuler des dictionnaires Python est facile. Pour les transformer on peut utiliser des dict comprehension. Par exemple, pour inverser un dictionnaire on peut le faire en une ligne de code.
+prenoms = {&#39;titi&#39;: 1, &#39;tata&#39;: 2, &#39;toto&#39;: 3} invert_prenoms = {v: k for k, v in prenoms.iteritems()} print(invert_prenoms) {1: &#39;titi&#39;, 2: &#39;tata&#39;, 3: &#39;toto&#39;} Pour sélectionner une valeur à partir d’une clé, on peut
+soit tester si une clé existe dans le dict ou catcher l’exception KeyError avec try/except ou on peut utiliser un defaultdict, ce qui permet d’avoir du code plus propre, et plus facilement testable. Anti-pattern (Pas bien!) &gt;&gt;&gt; prenom_occurrences = {&#39;titi&#39;: [], &#39;tata&#39;: []} &gt;&gt;&gt; prenom_occurrences[&#39;toto&#39;] KeyError: &#39;toto&#39; # Option 1 &gt;&gt;&gt; if &#39;toto&#39; not in prenom_occurrences: prenom_occurrences[&#39;c&#39;] = [] &gt;&gt;&gt; prenom_occurrences[&#39;toto&#39;] [] # Option 2 &gt;&gt;&gt; try: print(prenom_occurrences[&#39;tutu&#39;]) except: print(&#34;There is no character &#39;tutu&#39; in the string&#34;) Bonne pratique (Bien!) Utiliser defaultdict du module collections.">
+
+
+
+
+
+<meta property="article:published_time" content="2020-01-16 01:20:04 -0700 -0700" />
+
+
+
+
+
+
+
+<link rel="alternate" type="text/markdown" href="https://leandeep.com/eviter-les-if-ou-try-except-avec-les-dictionnaires/index.md" title="Eviter les if ou try/except avec les dictionnaires (Markdown)">
+<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://leandeep.com/eviter-les-if-ou-try-except-avec-les-dictionnaires/#article","@type":"BlogPosting","author":{"@type":"Person","name":"Olivier Eeckhoutte","url":"https://leandeep.com/about/"},"dateModified":"2020-01-16T01:20:04-07:00","datePublished":"2020-01-16T01:20:04-07:00","description":"Manipuler des dictionnaires Python est facile. Pour les transformer on peut utiliser des dict comprehension. Par exemple, pour inverser un dictionnaire on peut le faire en une ligne de code. prenoms = {\u0026#39;titi\u0026#39;: 1, \u0026#39;tata\u0026#39;: 2, \u0026#39;toto\u0026#39;: 3} invert_prenoms = {v: k for k, v in prenoms.iteritems()} …","headline":"Eviter les if ou try/except avec les dictionnaires","inLanguage":"fr","isPartOf":{"@type":"Blog","name":"Lean Deep Tech blog","url":"https://leandeep.com/"},"keywords":["python","tips","python_tips"],"license":"https://creativecommons.org/licenses/by-nc/4.0/","mainEntityOfPage":{"@id":"https://leandeep.com/eviter-les-if-ou-try-except-avec-les-dictionnaires/","@type":"WebPage"},"publisher":{"@type":"Person","name":"Olivier Eeckhoutte","url":"https://leandeep.com/about/"},"url":"https://leandeep.com/eviter-les-if-ou-try-except-avec-les-dictionnaires/","wordCount":178}</script>
+
+
+<script
+  defer
+  src="https://leandeep.com/js/site-search.js"
+  data-sitemap="/sitemap.xml"
+  data-max-pages="800"
+  data-prewarm="false"
+></script>
+
+
+    </head>
+
+    <body class="">
+        <div class="container">
+            <header class="header">
+    <span class="header__inner">
+        <a href="https://leandeep.com/" style="text-decoration: none;">
+    <div class="logo">
+        
+            <span class="logo__mark">></span>
+            <span class="logo__text">$ cd /home/leandeep</span>
+            <span class="logo__cursor" style=""></span>
+        
+    </div>
+</a>
+
+
+        <span class="header__right">
+            
+                <nav class="menu">
+    <ul class="menu__inner"><li><a href="https://leandeep.com/events/">Featured Articles</a></li><li><a href="https://leandeep.com/posts/">All Articles</a></li><li><a href="https://leandeep.com/about/">About Me</a></li><li><a href="https://leandeep.com/other/">Other</a></li>
+    </ul>
+</nav>
+
+                <span class="menu-trigger">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                    </svg>
+                </span>
+            
+
+            <span class="theme-toggle unselectable"><svg class="theme-toggler" width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M22 41C32.4934 41 41 32.4934 41 22C41 11.5066 32.4934 3 22
+  3C11.5066 3 3 11.5066 3 22C3 32.4934 11.5066 41 22 41ZM7 22C7
+  13.7157 13.7157 7 22 7V37C13.7157 37 7 30.2843 7 22Z"/>
+</svg>
+</span>
+        </span>
+    </span>
+</header>
+
+            <div class="content">
+                
+    <main class="post">
+
+        <div class="post-info">
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Une minute
+
+            
+
+            </p>
+        </div>
+
+        <article>
+            <h1 class="post-title">
+                <a href="https://leandeep.com/eviter-les-if-ou-try-except-avec-les-dictionnaires/">Eviter les if ou try/except avec les dictionnaires</a>
+            </h1>
+
+            
+
+            <div class="post-content">
+                <p>Manipuler des dictionnaires Python est facile.
+Pour les transformer on peut utiliser des <em>dict comprehension</em>. Par exemple, pour inverser un dictionnaire on peut le faire en une ligne de code.</p>
+<pre tabindex="0"><code>prenoms = {&#39;titi&#39;: 1, &#39;tata&#39;: 2, &#39;toto&#39;: 3}
+invert_prenoms = {v: k for k, v in prenoms.iteritems()}
+print(invert_prenoms)
+{1: &#39;titi&#39;, 2: &#39;tata&#39;, 3: &#39;toto&#39;}
+</code></pre><p>Pour sélectionner une valeur à partir d&rsquo;une clé, on peut</p>
+<ul>
+<li>soit tester si une clé existe dans le dict ou catcher l&rsquo;exception <code>KeyError</code> avec <code>try</code>/<code>except</code></li>
+<li><strong>ou on peut utiliser un <code>defaultdict</code></strong>, ce qui permet d&rsquo;avoir du code plus propre, et plus facilement testable.</li>
+</ul>
+<h2 id="anti-pattern-pas-bien">Anti-pattern (Pas bien!)</h2>
+<pre tabindex="0"><code>&gt;&gt;&gt; prenom_occurrences = {&#39;titi&#39;: [], &#39;tata&#39;: []}
+&gt;&gt;&gt; prenom_occurrences[&#39;toto&#39;]
+KeyError: &#39;toto&#39;
+
+# Option 1
+&gt;&gt;&gt; if &#39;toto&#39; not in prenom_occurrences:
+    prenom_occurrences[&#39;c&#39;] = []
+
+&gt;&gt;&gt; prenom_occurrences[&#39;toto&#39;]
+[]
+
+# Option 2
+&gt;&gt;&gt; try:
+        print(prenom_occurrences[&#39;tutu&#39;])
+    except: 
+        print(&#34;There is no character &#39;tutu&#39; in the string&#34;)
+</code></pre><h2 id="bonne-pratique-bien">Bonne pratique (Bien!)</h2>
+<p>Utiliser defaultdict du module <code>collections</code>.</p>
+<pre tabindex="0"><code>&gt;&gt;&gt; from collections import defaultdict
+&gt;&gt;&gt; prenom_occurrences = {&#39;titi&#39;: [], &#39;tata&#39;: []}
+&gt;&gt;&gt; prenoms = defaultdict(dict)
+&gt;&gt;&gt; prenoms.update(prenom_occurrences)
+&gt;&gt;&gt; prenoms[&#39;titi&#39;]
+[]
+
+&gt;&gt;&gt; prenoms[&#39;tata&#39;].append(&#39;toto&#39;)
+&gt;&gt;&gt; prenoms[&#39;tata&#39;].append(&#39;tutu&#39;)
+&gt;&gt;&gt; prenoms[&#39;tata&#39;]
+[&#39;toto&#39;, &#39;tutu&#39;]
+</code></pre>
+            </div>
+        </article>
+
+        <hr />
+
+        <div class="post-info">
+                <p>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-tag meta-icon"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7" y2="7"></line></svg><span class="tag"><a href="https://leandeep.com/tags/python">python</a></span><span class="tag"><a href="https://leandeep.com/tags/tips">tips</a></span><span class="tag"><a href="https://leandeep.com/tags/python_tips">python_tips</a></span>
+                </p>
+
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>178 Mots</p>
+
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-calendar"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>16 janv.. 2020</p>
+        </div>
+
+        
+            <div class="pagination">
+                <div class="pagination__title">
+                    <span class="pagination__title-h"></span>
+                    <hr />
+                </div>
+
+                <div class="pagination__buttons">
+                    
+                        <span class="button previous">
+                            <a href="https://leandeep.com/comparaison-de-strings-et-logique-floue/">
+                                <span class="button__icon">←</span>
+                                <span class="button__text">Comparaison de strings et logique floue</span>
+                            </a>
+                        </span>
+                    
+
+                    
+                        <span class="button next">
+                            <a href="https://leandeep.com/slicer-de-mani%C3%A8re-pythonique-un-set/">
+                                <span class="button__text">Slicer de manière Pythonique un set</span>
+                                <span class="button__icon">→</span>
+                            </a>
+                        </span>
+                    
+                </div>
+            </div>
+        
+
+        
+    </main>
+
+            </div>
+
+            
+                <footer class="footer">
+    <div class="footer__inner">
+        <div class="footer__content">
+            <span>Built by <a href="https://www.linkedin.com/in/oliviereeckhoutte/">Olivier Eeckhoutte</a>,
+                Freelance @ LeanDeep <a href="https://leandeep.com/about/">(🍃 company)</a></span>
+            <span>Siret: 83825337500029</span>
+            <span><a href="https://leandeep.com/posts/index.xml" target="_blank" title="rss"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-rss">
+                        <path d="M4 11a9 9 0 0 1 9 9"></path>
+                        <path d="M4 4a16 16 0 0 1 16 16"></path>
+                        <circle cx="5" cy="19" r="1"></circle>
+                    </svg></a></span>
+        </div>
+    </div>
+</footer>
+            
+        </div>
+
+        
+
+
+
+
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
+
+
+
+
+
+
+
+        
+    </body>
+</html>

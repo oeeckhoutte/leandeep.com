@@ -8,7 +8,10 @@
   content="Olivier Eeckhoutte">
 <meta name="description"
   content="Ce court article décrit comment faire tourner un noeud BSC (Binance Smart Chain) sur une machine Linux
-Mainnet mkdir ~/bsc &amp;&amp; cd $_ wget https://github.com/binance-chain/bsc/releases/download/v1.0.7/geth_linux wget $(curl -s https://api.github.com/repos/binance-chain/bsc/releases/latest |grep browser_ |grep mainnet |cut -d\&#34; -f4) mv ./geth_linux ./geth_bsc # Note: you can eventually move the binary to /usr/bin/ sudo chmod &#43;x ./geth_bsc ./geth_bsc --datadir node init genesis.json # Start the full Node ./geth_bsc --config ./config.toml --datadir ./node --pprofaddr 0.0.0.0 --metrics --pprof --verbosity 6 --nousb --cache=8192 # Dans un autre terminal cd ~/bsc/node tail -f ./bsc.log August 2021 Update BREAKING CHANGE: Non-EIP155 transactions (i.e. transactions which are not replay-protected) are now rejected by the RPC API. You can disable this restriction using the &ndash;rpc.allow-unprotected-txs command-line flag. ./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --txlookuplimit 0 Ou dans mon cas: ./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --http.api 8545 --http.addr 0.0.0.0 --http --ws --metrics --ws.addr 0.0.0.0 --verbosity 6 --txlookuplimit 0 I use geth-linux version 1.1.1
+Mainnet mkdir ~/bsc &amp;&amp; cd $_ wget https://github.com/binance-chain/bsc/releases/download/v1.0.7/geth_linux wget $(curl -s https://api.github.com/repos/binance-chain/bsc/releases/latest |grep browser_ |grep mainnet |cut -d\&#34; -f4) mv ./geth_linux ./geth_bsc # Note: you can eventually move the binary to /usr/bin/ sudo chmod &#43;x ./geth_bsc ./geth_bsc --datadir node init genesis.json # Start the full Node ./geth_bsc --config ./config.toml --datadir ./node --pprofaddr 0.0.0.0 --metrics --pprof --verbosity 6 --nousb --cache=8192 # Dans un autre terminal cd ~/bsc/node tail -f ./bsc.log August 2021 Update
+BREAKING CHANGE: Non-EIP155 transactions (i.e. transactions which are not replay-protected) are now rejected by the RPC API. You can disable this restriction using the &ndash;rpc.allow-unprotected-txs command-line flag.
+./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --txlookuplimit 0 Ou dans mon cas:
+./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --http.api 8545 --http.addr 0.0.0.0 --http --ws --metrics --ws.addr 0.0.0.0 --verbosity 6 --txlookuplimit 0 I use geth-linux version 1.1.1
 " />
 <meta name="keywords" content="" />
 <meta name="robots" content="noodp" />
@@ -75,7 +78,7 @@ Mainnet mkdir ~/bsc &amp;&amp; cd $_ wget https://github.com/binance-chain/bsc/r
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,19 +93,25 @@ Mainnet mkdir ~/bsc &amp;&amp; cd $_ wget https://github.com/binance-chain/bsc/r
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Faire tourner un noeud Binance Smart Chain">
-  <meta itemprop="description" content="Ce court article décrit comment faire tourner un noeud BSC (Binance Smart Chain) sur une machine Linux
-Mainnet mkdir ~/bsc &amp;&amp; cd $_ wget https://github.com/binance-chain/bsc/releases/download/v1.0.7/geth_linux wget $(curl -s https://api.github.com/repos/binance-chain/bsc/releases/latest |grep browser_ |grep mainnet |cut -d\&#34; -f4) mv ./geth_linux ./geth_bsc # Note: you can eventually move the binary to /usr/bin/ sudo chmod &#43;x ./geth_bsc ./geth_bsc --datadir node init genesis.json # Start the full Node ./geth_bsc --config ./config.toml --datadir ./node --pprofaddr 0.0.0.0 --metrics --pprof --verbosity 6 --nousb --cache=8192 # Dans un autre terminal cd ~/bsc/node tail -f ./bsc.log August 2021 Update BREAKING CHANGE: Non-EIP155 transactions (i.e. transactions which are not replay-protected) are now rejected by the RPC API. You can disable this restriction using the –rpc.allow-unprotected-txs command-line flag. ./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --txlookuplimit 0 Ou dans mon cas: ./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --http.api 8545 --http.addr 0.0.0.0 --http --ws --metrics --ws.addr 0.0.0.0 --verbosity 6 --txlookuplimit 0 I use geth-linux version 1.1.1">
-  <meta itemprop="datePublished" content="2021-04-24T21:25:00+00:00">
-  <meta itemprop="dateModified" content="2021-04-24T21:25:00+00:00">
-  <meta itemprop="wordCount" content="264">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="BSC,Binance Smart Chain,Node Hosting,Blockchain">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Faire tourner un noeud Binance Smart Chain">
-  <meta name="twitter:description" content="Ce court article décrit comment faire tourner un noeud BSC (Binance Smart Chain) sur une machine Linux
-Mainnet mkdir ~/bsc &amp;&amp; cd $_ wget https://github.com/binance-chain/bsc/releases/download/v1.0.7/geth_linux wget $(curl -s https://api.github.com/repos/binance-chain/bsc/releases/latest |grep browser_ |grep mainnet |cut -d\&#34; -f4) mv ./geth_linux ./geth_bsc # Note: you can eventually move the binary to /usr/bin/ sudo chmod &#43;x ./geth_bsc ./geth_bsc --datadir node init genesis.json # Start the full Node ./geth_bsc --config ./config.toml --datadir ./node --pprofaddr 0.0.0.0 --metrics --pprof --verbosity 6 --nousb --cache=8192 # Dans un autre terminal cd ~/bsc/node tail -f ./bsc.log August 2021 Update BREAKING CHANGE: Non-EIP155 transactions (i.e. transactions which are not replay-protected) are now rejected by the RPC API. You can disable this restriction using the –rpc.allow-unprotected-txs command-line flag. ./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --txlookuplimit 0 Ou dans mon cas: ./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --http.api 8545 --http.addr 0.0.0.0 --http --ws --metrics --ws.addr 0.0.0.0 --verbosity 6 --txlookuplimit 0 I use geth-linux version 1.1.1">
+	<meta itemprop="name" content="Faire tourner un noeud Binance Smart Chain">
+	<meta itemprop="description" content="Ce court article décrit comment faire tourner un noeud BSC (Binance Smart Chain) sur une machine Linux
+Mainnet mkdir ~/bsc &amp;&amp; cd $_ wget https://github.com/binance-chain/bsc/releases/download/v1.0.7/geth_linux wget $(curl -s https://api.github.com/repos/binance-chain/bsc/releases/latest |grep browser_ |grep mainnet |cut -d\&#34; -f4) mv ./geth_linux ./geth_bsc # Note: you can eventually move the binary to /usr/bin/ sudo chmod &#43;x ./geth_bsc ./geth_bsc --datadir node init genesis.json # Start the full Node ./geth_bsc --config ./config.toml --datadir ./node --pprofaddr 0.0.0.0 --metrics --pprof --verbosity 6 --nousb --cache=8192 # Dans un autre terminal cd ~/bsc/node tail -f ./bsc.log August 2021 Update
+BREAKING CHANGE: Non-EIP155 transactions (i.e. transactions which are not replay-protected) are now rejected by the RPC API. You can disable this restriction using the –rpc.allow-unprotected-txs command-line flag.
+./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --txlookuplimit 0 Ou dans mon cas:
+./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --http.api 8545 --http.addr 0.0.0.0 --http --ws --metrics --ws.addr 0.0.0.0 --verbosity 6 --txlookuplimit 0 I use geth-linux version 1.1.1">
+	<meta itemprop="datePublished" content="2021-04-24T21:25:00+00:00">
+	<meta itemprop="dateModified" content="2021-04-24T21:25:00+00:00">
+	<meta itemprop="wordCount" content="264">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="BSC,Binance Smart Chain,Node Hosting,Blockchain">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Faire tourner un noeud Binance Smart Chain">
+	<meta name="twitter:description" content="Ce court article décrit comment faire tourner un noeud BSC (Binance Smart Chain) sur une machine Linux
+Mainnet mkdir ~/bsc &amp;&amp; cd $_ wget https://github.com/binance-chain/bsc/releases/download/v1.0.7/geth_linux wget $(curl -s https://api.github.com/repos/binance-chain/bsc/releases/latest |grep browser_ |grep mainnet |cut -d\&#34; -f4) mv ./geth_linux ./geth_bsc # Note: you can eventually move the binary to /usr/bin/ sudo chmod &#43;x ./geth_bsc ./geth_bsc --datadir node init genesis.json # Start the full Node ./geth_bsc --config ./config.toml --datadir ./node --pprofaddr 0.0.0.0 --metrics --pprof --verbosity 6 --nousb --cache=8192 # Dans un autre terminal cd ~/bsc/node tail -f ./bsc.log August 2021 Update
+BREAKING CHANGE: Non-EIP155 transactions (i.e. transactions which are not replay-protected) are now rejected by the RPC API. You can disable this restriction using the –rpc.allow-unprotected-txs command-line flag.
+./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --txlookuplimit 0 Ou dans mon cas:
+./geth_linux --config ./config.toml --datadir ./node --cache 18000 --rpc.allow-unprotected-txs --http.api 8545 --http.addr 0.0.0.0 --http --ws --metrics --ws.addr 0.0.0.0 --verbosity 6 --txlookuplimit 0 I use geth-linux version 1.1.1">
 
 
 
@@ -219,7 +228,8 @@ BREAKING CHANGE: Non-EIP155 transactions (i.e. transactions which are not replay
 Ou dans mon cas:<br/>
 <code>./geth_linux --config ./config.toml --datadir ./node  --cache 18000 --rpc.allow-unprotected-txs --http.api 8545 --http.addr 0.0.0.0 --http --ws --metrics --ws.addr 0.0.0.0 --verbosity 6  --txlookuplimit 0</code>
 <br/><br/>
-<em>I use geth-linux version 1.1.1</em></p></blockquote>
+<em>I use geth-linux version 1.1.1</em></p>
+</blockquote>
 <blockquote>
 <p><strong>May 2022 Update</strong><br/><br/>
 Mise à jour de la procédure d&rsquo;installation:</p>
@@ -321,7 +331,7 @@ w3.middleware_onion.inject(geth_poa_middleware, layer=0)
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

@@ -75,7 +75,7 @@ Qu&rsquo;est-ce que Brownie ? Similaire au framework Truffle, Brownie permet de 
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,18 +90,18 @@ Qu&rsquo;est-ce que Brownie ? Similaire au framework Truffle, Brownie permet de 
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Créer des NFTs sur Ethereum">
-  <meta itemprop="description" content="Dans cet article, nous allons voir comment créer des NFT sur Ethereum en utilisant le projet Python Brownie. L’ensemble du tutorial a été réalisé avec Python 3.8. NodeJS sera également nécessaire pour installer Ganache. Dans cet article, j’ai utilisé la v10.23.3 ainsi qu’NPM 6.14.11.
+	<meta itemprop="name" content="Créer des NFTs sur Ethereum">
+	<meta itemprop="description" content="Dans cet article, nous allons voir comment créer des NFT sur Ethereum en utilisant le projet Python Brownie. L’ensemble du tutorial a été réalisé avec Python 3.8. NodeJS sera également nécessaire pour installer Ganache. Dans cet article, j’ai utilisé la v10.23.3 ainsi qu’NPM 6.14.11.
 Qu’est-ce que Brownie ? Similaire au framework Truffle, Brownie permet de développer, tester et déployer des Smart Contracts. A la différence de Truffle, il est écrit en Python 3. De ce que j’ai pu voir, il est un peu plus complet que Truffle en terme de tooling (en qu’il y a des plugins) et peut fonctionner aussi avec Vyper qui permet d’écrire des Smart Contracts en Python typé façon Mypy.">
-  <meta itemprop="datePublished" content="2021-06-11T15:25:00+00:00">
-  <meta itemprop="dateModified" content="2021-06-11T15:25:00+00:00">
-  <meta itemprop="wordCount" content="635">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Ethereum,Python,Blockchain,NFT,Brownie">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Créer des NFTs sur Ethereum">
-  <meta name="twitter:description" content="Dans cet article, nous allons voir comment créer des NFT sur Ethereum en utilisant le projet Python Brownie. L’ensemble du tutorial a été réalisé avec Python 3.8. NodeJS sera également nécessaire pour installer Ganache. Dans cet article, j’ai utilisé la v10.23.3 ainsi qu’NPM 6.14.11.
+	<meta itemprop="datePublished" content="2021-06-11T15:25:00+00:00">
+	<meta itemprop="dateModified" content="2021-06-11T15:25:00+00:00">
+	<meta itemprop="wordCount" content="635">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Ethereum,Python,Blockchain,NFT,Brownie">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Créer des NFTs sur Ethereum">
+	<meta name="twitter:description" content="Dans cet article, nous allons voir comment créer des NFT sur Ethereum en utilisant le projet Python Brownie. L’ensemble du tutorial a été réalisé avec Python 3.8. NodeJS sera également nécessaire pour installer Ganache. Dans cet article, j’ai utilisé la v10.23.3 ainsi qu’NPM 6.14.11.
 Qu’est-ce que Brownie ? Similaire au framework Truffle, Brownie permet de développer, tester et déployer des Smart Contracts. A la différence de Truffle, il est écrit en Python 3. De ce que j’ai pu voir, il est un peu plus complet que Truffle en terme de tooling (en qu’il y a des plugins) et peut fonctionner aussi avec Vyper qui permet d’écrire des Smart Contracts en Python typé façon Mypy.">
 
 
@@ -220,7 +220,8 @@ npm install -g ganache-cli
 <p>Si vous n&rsquo;en avez pas, ces Faucets sont à disposition:</p>
 <ul>
 <li>Testnet ETH: <a href="https://faucet.rinkeby.io/">https://faucet.rinkeby.io/</a></li>
-</ul></blockquote>
+</ul>
+</blockquote>
 <br/>
 <h2 id="configuration">Configuration</h2>
 <p>Créer un fichier <code>.env</code> contenant les variables d&rsquo;environnement de votre projet.  Pour la PRIVATE_KEY utilisez un compte sur Rinkeby (<a href="https://rinkeby.etherscan.io">https://rinkeby.etherscan.io</a>) qui possède des ETH.</p>
@@ -251,7 +252,8 @@ import &#34;@openzeppelin/contracts/token/ERC721/ERC721.sol&#34;;
 </code></pre><p><br/>
 Ce n&rsquo;est pas idéal pour la compilation. Mais on peut très facilement contourner ce problème avec un simple <code>Makefile</code> et exécuter un <code>make compile</code> lorsqu&rsquo;on veut faire un <code>brownie compile</code>. Il suffit de renommer le dossier <code>contracts</code> en <code>contracts_source</code> et d&rsquo;avoir la commande suivante dans son <code>Makefile</code>: <code>rm -r contracts &amp;&amp; cp -R contracts_source contracts &amp;&amp; sed -i '' '/\/\/dev$/d' ./contracts/*.sol &amp;&amp; brownie compile</code>
 <br/>
-Et voilà, au moins j&rsquo;ai accès à toutes les <code>docstrings</code> et définitions et je suis efficace.</p></blockquote>
+Et voilà, au moins j&rsquo;ai accès à toutes les <code>docstrings</code> et définitions et je suis efficace.</p>
+</blockquote>
 <br/>
 <h2 id="déployer-la-nft-factory">Déployer la NFT factory</h2>
 <p>Exécuter les commandes suivantes:</p>
@@ -343,7 +345,7 @@ brownie run scripts/simple_collectible/create_collectible.py --network rinkeby
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

@@ -77,7 +77,7 @@ Installer sshfs sur OSX: brew cask install osxfuse &amp;&amp; brew install sshfs
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -92,21 +92,21 @@ Installer sshfs sur OSX: brew cask install osxfuse &amp;&amp; brew install sshfs
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Monter un dossier distant avec SSHFS">
-  <meta itemprop="description" content="(Classique) Monter un disque remote en local SSHFS sert à monter sur son système de fichier, un autre système de fichier distant, à travers une connexion SSH, le tout avec des droits utilisateur.
+	<meta itemprop="name" content="Monter un dossier distant avec SSHFS">
+	<meta itemprop="description" content="(Classique) Monter un disque remote en local SSHFS sert à monter sur son système de fichier, un autre système de fichier distant, à travers une connexion SSH, le tout avec des droits utilisateur.
 C’est plutôt pratique. Voici la commande:
 sshfs -p &lt;votre_port_ssh&gt; -o allow_other,defer_permissions olivier@ip_server:path_dossier_a_monter repertoire_en_local Installer sshfs sur Ubuntu: sudo apt install -y sshfs
 Installer sshfs sur OSX: brew cask install osxfuse &amp;&amp; brew install sshfs
 (L’inverse, plus cool) Monter un disque local sur un serveur remote export REMOTE_USER=root export IP_REMOTE_SERVEUR=vps export LOCAL_USER=olivier export REMOTE_BASE_PATH=/root # pas très secure mais j&#39;utilise une trash machine # Pré-requis: # Le répertoire $REMOTE_BASE_PATH/disk_remote doit exister sur le serveur distant # Lancé depuis un MAC vers serveur Linux mkdir -p /Users/$LOCAL_USER/shared_data ssh -t -p 22 $REMOTE_USER@$IP_REMOTE_SERVEUR -R 10000:localhost:22 &#34;sshfs -o NoHostAuthenticationForLocalhost=yes,reconnect,allow_other,nonempty -p 10000 $LOCAL_USER@localhost:/Users/$LOCAL_USER/shared_data $REMOTE_BASE_PATH/disk_remote;bash&#34; # Lancé depuis un serveur linux vers un autre serveur linux (en mode background) # autossh -M 0 -f -t -p 22 $REMOTE_USER@$IP_REMOTE_SERVEUR -R 10000:localhost:22 &#34;sshfs -o NoHostAuthenticationForLocalhost=yes,allow_other,nonempty,reconnect -p 10000 $LOCAL_USER@localhost:/home/$LOCAL_USER/shared_data $REMOTE_BASE_PATH/disk_remote&#34; # Example: # ssh -t -p 22 root@vps -R 10000:localhost:22 &#34;sshfs -o allow_other,cache=no,no_readahead,no_remote_lock,compression=no,uid=1000,gid=1000,NoHostAuthenticationForLocalhost=yes,reconnect -p 10000 olivier@localhost:/Users/olivier/shared_data /root/disk_remote;bash&#34; # Checker si le disque local a bien été monté # Normalement vous devriez être connecté à votre serveur distant après l&#39;exécution de la commande précédente mount touch toto # disconnect umount -f $LOCAL_USER@localhost:/home/$LOCAL_USER/shared_data ls">
-  <meta itemprop="datePublished" content="2018-12-29T21:24:00+00:00">
-  <meta itemprop="dateModified" content="2018-12-29T21:24:00+00:00">
-  <meta itemprop="wordCount" content="216">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Unix Tip,Tips">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Monter un dossier distant avec SSHFS">
-  <meta name="twitter:description" content="(Classique) Monter un disque remote en local SSHFS sert à monter sur son système de fichier, un autre système de fichier distant, à travers une connexion SSH, le tout avec des droits utilisateur.
+	<meta itemprop="datePublished" content="2018-12-29T21:24:00+00:00">
+	<meta itemprop="dateModified" content="2018-12-29T21:24:00+00:00">
+	<meta itemprop="wordCount" content="216">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Unix Tip,Tips">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Monter un dossier distant avec SSHFS">
+	<meta name="twitter:description" content="(Classique) Monter un disque remote en local SSHFS sert à monter sur son système de fichier, un autre système de fichier distant, à travers une connexion SSH, le tout avec des droits utilisateur.
 C’est plutôt pratique. Voici la commande:
 sshfs -p &lt;votre_port_ssh&gt; -o allow_other,defer_permissions olivier@ip_server:path_dossier_a_monter repertoire_en_local Installer sshfs sur Ubuntu: sudo apt install -y sshfs
 Installer sshfs sur OSX: brew cask install osxfuse &amp;&amp; brew install sshfs
@@ -204,9 +204,11 @@ Installer sshfs sur OSX: brew cask install osxfuse &amp;&amp; brew install sshfs
 <p>C&rsquo;est plutôt pratique. Voici la commande:</p>
 <pre tabindex="0"><code>sshfs -p &lt;votre_port_ssh&gt; -o allow_other,defer_permissions olivier@ip_server:path_dossier_a_monter repertoire_en_local
 </code></pre><blockquote>
-<p>Installer sshfs sur Ubuntu: <code>sudo apt install -y sshfs</code></p></blockquote>
+<p>Installer sshfs sur Ubuntu: <code>sudo apt install -y sshfs</code></p>
+</blockquote>
 <blockquote>
-<p>Installer sshfs sur OSX: <code>brew cask install osxfuse &amp;&amp; brew install sshfs</code></p></blockquote>
+<p>Installer sshfs sur OSX: <code>brew cask install osxfuse &amp;&amp; brew install sshfs</code></p>
+</blockquote>
 <br/>
 <h2 id="linverse-plus-cool-monter-un-disque-local-sur-un-serveur-remote">(L&rsquo;inverse, plus cool) Monter un disque local sur un serveur remote</h2>
 <pre tabindex="0"><code>export REMOTE_USER=root
@@ -308,7 +310,7 @@ ls
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

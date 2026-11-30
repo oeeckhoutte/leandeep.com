@@ -75,7 +75,7 @@ pip install Pyarrow==15.0.0 pandas==2.2.0 backtrader==1.9.78.123 matplotlib==3.8
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,19 +90,19 @@ pip install Pyarrow==15.0.0 pandas==2.2.0 backtrader==1.9.78.123 matplotlib==3.8
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Backtester ses stratégies de trading avec Backtrader">
-  <meta itemprop="description" content="Voici un exemple de code Python permettant de backtester une stratégie (ici j’en ai créé une complètement inutile mais cela permet d’illustrer mon propose).
+	<meta itemprop="name" content="Backtester ses stratégies de trading avec Backtrader">
+	<meta itemprop="description" content="Voici un exemple de code Python permettant de backtester une stratégie (ici j’en ai créé une complètement inutile mais cela permet d’illustrer mon propose).
 Pré-requis
 pip install Pyarrow==15.0.0 pandas==2.2.0 backtrader==1.9.78.123 matplotlib==3.8.2 import math import pandas as pd import backtrader as bt import ccxt # Charger les données historiques depuis Binance exchange = ccxt.binance( { &#34;apiKey&#34;: &#34;&#34;, &#34;secret&#34;: &#34;&#34;, } ) symbol = &#34;ETH/USDT&#34; timeframe = &#34;1h&#34; ohlcv = exchange.fetch_ohlcv(symbol, timeframe) df = pd.DataFrame( ohlcv, columns=[&#34;timestamp&#34;, &#34;open&#34;, &#34;high&#34;, &#34;low&#34;, &#34;close&#34;, &#34;volume&#34;] ) df[&#34;timestamp&#34;] = pd.to_datetime(df[&#34;timestamp&#34;], unit=&#34;ms&#34;) df.set_index(&#34;timestamp&#34;, inplace=True) # Définir la stratégie class MovingAverageCrossStrategy(bt.Strategy): params = ( (&#34;short_period&#34;, 20), (&#34;long_period&#34;, 50), ) def __init__(self): self.short_ma = bt.indicators.SimpleMovingAverage( self.data.close, period=self.params.short_period ) self.long_ma = bt.indicators.SimpleMovingAverage( self.data.close, period=self.params.long_period ) self.crossover = bt.indicators.CrossOver(self.short_ma, self.long_ma) def next(self): if self.crossover &gt; 0: # Signal d&#39;achat self.buy() elif self.crossover &lt; 0: # Signal de vente self.sell() # Convertir les données pandas en format compréhensible par backtrader data = bt.feeds.PandasData(dataname=df) # Configurer le cerveau du backtest cerebro = bt.Cerebro() cerebro.adddata(data) cerebro.addstrategy(MovingAverageCrossStrategy) # Ajouter un observer pour afficher les gains/pertes cerebro.addobserver(bt.observers.Value) # Paramètres du backtest start_date = pd.to_datetime(&#34;2022-01-01&#34;) end_date = pd.to_datetime(&#34;2022-12-31&#34;) cerebro.run(stdstats=False, tradehistory=True, fromdate=start_date, todate=end_date) # Afficher les gains/pertes final_portfolio_value = cerebro.broker.getvalue() print(f&#34;Capital final: {final_portfolio_value} USDT&#34;) cerebro.plot()">
-  <meta itemprop="datePublished" content="2024-02-02T18:10:00+00:00">
-  <meta itemprop="dateModified" content="2024-02-02T18:10:00+00:00">
-  <meta itemprop="wordCount" content="1614">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Python,Backtesting,Backtrader,Trading,AlgoTrading">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Backtester ses stratégies de trading avec Backtrader">
-  <meta name="twitter:description" content="Voici un exemple de code Python permettant de backtester une stratégie (ici j’en ai créé une complètement inutile mais cela permet d’illustrer mon propose).
+	<meta itemprop="datePublished" content="2024-02-02T18:10:00+00:00">
+	<meta itemprop="dateModified" content="2024-02-02T18:10:00+00:00">
+	<meta itemprop="wordCount" content="1614">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Python,Backtesting,Backtrader,Trading,AlgoTrading">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Backtester ses stratégies de trading avec Backtrader">
+	<meta name="twitter:description" content="Voici un exemple de code Python permettant de backtester une stratégie (ici j’en ai créé une complètement inutile mais cela permet d’illustrer mon propose).
 Pré-requis
 pip install Pyarrow==15.0.0 pandas==2.2.0 backtrader==1.9.78.123 matplotlib==3.8.2 import math import pandas as pd import backtrader as bt import ccxt # Charger les données historiques depuis Binance exchange = ccxt.binance( { &#34;apiKey&#34;: &#34;&#34;, &#34;secret&#34;: &#34;&#34;, } ) symbol = &#34;ETH/USDT&#34; timeframe = &#34;1h&#34; ohlcv = exchange.fetch_ohlcv(symbol, timeframe) df = pd.DataFrame( ohlcv, columns=[&#34;timestamp&#34;, &#34;open&#34;, &#34;high&#34;, &#34;low&#34;, &#34;close&#34;, &#34;volume&#34;] ) df[&#34;timestamp&#34;] = pd.to_datetime(df[&#34;timestamp&#34;], unit=&#34;ms&#34;) df.set_index(&#34;timestamp&#34;, inplace=True) # Définir la stratégie class MovingAverageCrossStrategy(bt.Strategy): params = ( (&#34;short_period&#34;, 20), (&#34;long_period&#34;, 50), ) def __init__(self): self.short_ma = bt.indicators.SimpleMovingAverage( self.data.close, period=self.params.short_period ) self.long_ma = bt.indicators.SimpleMovingAverage( self.data.close, period=self.params.long_period ) self.crossover = bt.indicators.CrossOver(self.short_ma, self.long_ma) def next(self): if self.crossover &gt; 0: # Signal d&#39;achat self.buy() elif self.crossover &lt; 0: # Signal de vente self.sell() # Convertir les données pandas en format compréhensible par backtrader data = bt.feeds.PandasData(dataname=df) # Configurer le cerveau du backtest cerebro = bt.Cerebro() cerebro.adddata(data) cerebro.addstrategy(MovingAverageCrossStrategy) # Ajouter un observer pour afficher les gains/pertes cerebro.addobserver(bt.observers.Value) # Paramètres du backtest start_date = pd.to_datetime(&#34;2022-01-01&#34;) end_date = pd.to_datetime(&#34;2022-12-31&#34;) cerebro.run(stdstats=False, tradehistory=True, fromdate=start_date, todate=end_date) # Afficher les gains/pertes final_portfolio_value = cerebro.broker.getvalue() print(f&#34;Capital final: {final_portfolio_value} USDT&#34;) cerebro.plot()">
 
@@ -609,7 +609,7 @@ La stratégie Golden Cross est souvent utilisée comme indicateur de confirmatio
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

@@ -75,7 +75,7 @@ J’ai d’abord testé des solutions Cloud et notamment le nouveau service d’
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,18 +90,18 @@ J’ai d’abord testé des solutions Cloud et notamment le nouveau service d’
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Diviser par 5 la durée d’apprentissage de son réseau de neurones profonds">
-  <meta itemprop="description" content="Avec l’engouement des Chatbots et l’émergence de nouveaux services SAAS, je me suis dit qu’il fallait que je regarde de plus près comment cela fonctionne…
+	<meta itemprop="name" content="Diviser par 5 la durée d’apprentissage de son réseau de neurones profonds">
+	<meta itemprop="description" content="Avec l’engouement des Chatbots et l’émergence de nouveaux services SAAS, je me suis dit qu’il fallait que je regarde de plus près comment cela fonctionne…
 J’ai d’abord testé des solutions Cloud et notamment le nouveau service d’AWS Amazon Lex et il faut avouer que la mise en place est vraiment simple. Ils proposent une intégration sur mobile natif via un SDK et une intégration sur Web avec un simple script JS. En 1 heure vous pouvez avoir à disposition un Chatbot et exécuter des actions en fonction des intents que vous avez configuré. Le Chatbot peut communiquer avec AWS Lambda.">
-  <meta itemprop="datePublished" content="2017-02-06T23:42:00+00:00">
-  <meta itemprop="dateModified" content="2017-02-06T23:42:00+00:00">
-  <meta itemprop="wordCount" content="806">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Deep Learning,AWS,Docker,Machine Learning">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Diviser par 5 la durée d’apprentissage de son réseau de neurones profonds">
-  <meta name="twitter:description" content="Avec l’engouement des Chatbots et l’émergence de nouveaux services SAAS, je me suis dit qu’il fallait que je regarde de plus près comment cela fonctionne…
+	<meta itemprop="datePublished" content="2017-02-06T23:42:00+00:00">
+	<meta itemprop="dateModified" content="2017-02-06T23:42:00+00:00">
+	<meta itemprop="wordCount" content="806">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Deep Learning,AWS,Docker,Machine Learning">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Diviser par 5 la durée d’apprentissage de son réseau de neurones profonds">
+	<meta name="twitter:description" content="Avec l’engouement des Chatbots et l’émergence de nouveaux services SAAS, je me suis dit qu’il fallait que je regarde de plus près comment cela fonctionne…
 J’ai d’abord testé des solutions Cloud et notamment le nouveau service d’AWS Amazon Lex et il faut avouer que la mise en place est vraiment simple. Ils proposent une intégration sur mobile natif via un SDK et une intégration sur Web avec un simple script JS. En 1 heure vous pouvez avoir à disposition un Chatbot et exécuter des actions en fonction des intents que vous avez configuré. Le Chatbot peut communiquer avec AWS Lambda.">
 
 
@@ -200,7 +200,8 @@ J’ai d’abord testé des solutions Cloud et notamment le nouveau service d’
 <p>Dans un but pédagogique, j’ai voulu implémenter un Chatbot maison un mon propre réseau neuronal. Je me suis donc inspiré d’un <a href="https://arxiv.org/pdf/1506.05869.pdf">papier</a> écrit par un ingénieur chez Google et créé un modèle Seq2Seq avec un RNN (Recurrent Neural Network).</p>
 <p>Dans cet article, je ne vais pas m’entendre sur le RNN ou le modèle Seq2Seq. (Cela pourrait faire l’objet d’un autre article…)</p>
 <blockquote>
-<p>Ce dont je voulais parler dans cet article c’est comment j’ai divisé par 5 le temps d’apprentissage de mon Recurrent Neural Network !</p></blockquote>
+<p>Ce dont je voulais parler dans cet article c’est comment j’ai divisé par 5 le temps d’apprentissage de mon Recurrent Neural Network !</p>
+</blockquote>
 <p>C’est tout simplement grâce aux GPU ! Et dans mon cas précis grâce aux GPU d’Amazon Web Services.</p>
 <p><img src="https://leandeep.com/images/aws.png" alt="image"></p>
 <p>Jusqu’à présent, lorsque je voulais entraîner mes réseaux de neurones profonds, j’utilisais le CPU de mon Mac Pro. Entraîner un réseau avec un corpus d’environ 220 000 conversations m’a pris environ 3600 minutes soit 2,5 jours. En utilisant le GPU d’une instance AWS, je suis passé à une demi journée et je pense cela peut encore être optimisé. En effet, je n’ai pas loué les machines avec les plus grosses cartes graphiques…</p>
@@ -322,7 +323,7 @@ $ rm -rf /var/lib/docker
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

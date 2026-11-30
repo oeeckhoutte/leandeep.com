@@ -74,7 +74,7 @@
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -89,16 +89,16 @@
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Développer sur iPad">
-  <meta itemprop="description" content="Je ne rentrerais pas dans les détails de ce que je pense d’Apple et ses techniques Marketing douteuses pour pousser ses clients à la (sur)consommation. Je peux néanmoins toujours pas me passer du Macbook Pro et d’un iPad pour la qualité du matériel et surtout pour OSX et son interopérabilité avec les logiciels Enterprise de l’écosystème Microsoft (Office, Teams, etc). J’aurais préféré un Linux mais on est très loin du niveau d’OSX parfaitement intégré.">
-  <meta itemprop="datePublished" content="2022-02-12T19:02:00+00:00">
-  <meta itemprop="dateModified" content="2022-02-12T19:02:00+00:00">
-  <meta itemprop="wordCount" content="911">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Développer sur iPad">
-  <meta name="twitter:description" content="Je ne rentrerais pas dans les détails de ce que je pense d’Apple et ses techniques Marketing douteuses pour pousser ses clients à la (sur)consommation. Je peux néanmoins toujours pas me passer du Macbook Pro et d’un iPad pour la qualité du matériel et surtout pour OSX et son interopérabilité avec les logiciels Enterprise de l’écosystème Microsoft (Office, Teams, etc). J’aurais préféré un Linux mais on est très loin du niveau d’OSX parfaitement intégré.">
+	<meta itemprop="name" content="Développer sur iPad">
+	<meta itemprop="description" content="Je ne rentrerais pas dans les détails de ce que je pense d’Apple et ses techniques Marketing douteuses pour pousser ses clients à la (sur)consommation. Je peux néanmoins toujours pas me passer du Macbook Pro et d’un iPad pour la qualité du matériel et surtout pour OSX et son interopérabilité avec les logiciels Enterprise de l’écosystème Microsoft (Office, Teams, etc). J’aurais préféré un Linux mais on est très loin du niveau d’OSX parfaitement intégré.">
+	<meta itemprop="datePublished" content="2022-02-12T19:02:00+00:00">
+	<meta itemprop="dateModified" content="2022-02-12T19:02:00+00:00">
+	<meta itemprop="wordCount" content="911">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Développer sur iPad">
+	<meta name="twitter:description" content="Je ne rentrerais pas dans les détails de ce que je pense d’Apple et ses techniques Marketing douteuses pour pousser ses clients à la (sur)consommation. Je peux néanmoins toujours pas me passer du Macbook Pro et d’un iPad pour la qualité du matériel et surtout pour OSX et son interopérabilité avec les logiciels Enterprise de l’écosystème Microsoft (Office, Teams, etc). J’aurais préféré un Linux mais on est très loin du niveau d’OSX parfaitement intégré.">
 
 
 
@@ -226,13 +226,16 @@ sudo setcap cap_net_bind_service=+ep /home/olivier/code-server-3.10.2-linux-arm6
 <p>Sur votre iPad, ouvrez une nouvelle fenêtre Safari et rendez-vous à l&rsquo;adresse sur laquelle tourne code-server. Pour ma part, il s&rsquo;agit de l&rsquo;adresse <a href="https://10.157.254.22:8080">http://10.157.254.22:8080</a>.</p>
 <p>Pour accéder au terminal de votre Ubuntu installé sur votre smartphone depuis votre iPad, installez l&rsquo;app WebSSH. Le port SSH d&rsquo;Ubuntu sur Userland est le <code>2022</code>.</p>
 <blockquote>
-<p>Ou depuis un Mac: ssh <a href="mailto:userland@192.168.43.1">userland@192.168.43.1</a> -p 2022</p></blockquote>
+<p>Ou depuis un Mac: ssh <a href="mailto:userland@192.168.43.1">userland@192.168.43.1</a> -p 2022</p>
+</blockquote>
 <blockquote>
-<p>Installer une app de type <a href="https://play.google.com/store/apps/details?id=in.snapcore.screen_alive">Keep Screen On</a> sur votre Android pour éviter que UserLand ne se stoppe.</p></blockquote>
+<p>Installer une app de type <a href="https://play.google.com/store/apps/details?id=in.snapcore.screen_alive">Keep Screen On</a> sur votre Android pour éviter que UserLand ne se stoppe.</p>
+</blockquote>
 <br/>
 <h2 id="création-dun-service">Création d&rsquo;un service</h2>
 <blockquote>
-<p>systemd error: <code>System has not been booted with systemd as init system (PID 1). Can't operate. Failed to connect to bus: Host is down</code></p></blockquote>
+<p>systemd error: <code>System has not been booted with systemd as init system (PID 1). Can't operate. Failed to connect to bus: Host is down</code></p>
+</blockquote>
 <p>Systemd n&rsquo;est pas accessible donc créer un fichier dans <code>/etc/init.d/code</code>:</p>
 <pre tabindex="0"><code>#!/bin/sh
 ### BEGIN INIT INFO
@@ -374,7 +377,7 @@ exit 0
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

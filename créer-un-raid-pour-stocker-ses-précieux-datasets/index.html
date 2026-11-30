@@ -75,7 +75,7 @@ Voici donc la procédure d&rsquo;installation. Dans un prochain article que j&rs
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,18 +90,18 @@ Voici donc la procédure d&rsquo;installation. Dans un prochain article que j&rs
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Créer un raid pour stocker ses précieux datasets">
-  <meta itemprop="description" content="Introduction Dans cet article nous allons voir comment créer un raid de type 1 pour répliquer nos données sur 2 disques. Si un disque venait à crasher, un second est présent pour éviter de perdre nos précieuses données. J’ai plusieurs fois perdu mes datasets de Machine Learning et cela ma coûté cher en temps pour les retrouver et les recréer. Je me suis armé d’un système raid.
+	<meta itemprop="name" content="Créer un raid pour stocker ses précieux datasets">
+	<meta itemprop="description" content="Introduction Dans cet article nous allons voir comment créer un raid de type 1 pour répliquer nos données sur 2 disques. Si un disque venait à crasher, un second est présent pour éviter de perdre nos précieuses données. J’ai plusieurs fois perdu mes datasets de Machine Learning et cela ma coûté cher en temps pour les retrouver et les recréer. Je me suis armé d’un système raid.
 Voici donc la procédure d’installation. Dans un prochain article que j’intitulerai “Gérer ses datasets comme un pro” je parlerai de la manière dont j’organise mes données au sein de mon serveur. J’en ferais peut-être un autre sur le CICD du Data Scientist (différent de celui des développeurs).">
-  <meta itemprop="datePublished" content="2019-09-28T09:51:00+00:00">
-  <meta itemprop="dateModified" content="2019-09-28T09:51:00+00:00">
-  <meta itemprop="wordCount" content="713">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Raid,Ubuntu,Dataset">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Créer un raid pour stocker ses précieux datasets">
-  <meta name="twitter:description" content="Introduction Dans cet article nous allons voir comment créer un raid de type 1 pour répliquer nos données sur 2 disques. Si un disque venait à crasher, un second est présent pour éviter de perdre nos précieuses données. J’ai plusieurs fois perdu mes datasets de Machine Learning et cela ma coûté cher en temps pour les retrouver et les recréer. Je me suis armé d’un système raid.
+	<meta itemprop="datePublished" content="2019-09-28T09:51:00+00:00">
+	<meta itemprop="dateModified" content="2019-09-28T09:51:00+00:00">
+	<meta itemprop="wordCount" content="713">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Raid,Ubuntu,Dataset">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Créer un raid pour stocker ses précieux datasets">
+	<meta name="twitter:description" content="Introduction Dans cet article nous allons voir comment créer un raid de type 1 pour répliquer nos données sur 2 disques. Si un disque venait à crasher, un second est présent pour éviter de perdre nos précieuses données. J’ai plusieurs fois perdu mes datasets de Machine Learning et cela ma coûté cher en temps pour les retrouver et les recréer. Je me suis armé d’un système raid.
 Voici donc la procédure d’installation. Dans un prochain article que j’intitulerai “Gérer ses datasets comme un pro” je parlerai de la manière dont j’organise mes données au sein de mon serveur. J’en ferais peut-être un autre sur le CICD du Data Scientist (différent de celui des développeurs).">
 
 
@@ -267,9 +267,11 @@ mdadm --remove /dev/md0
 <p>Bonus 1: Wiping the entire disk for security reasons (plus long):</p>
 <pre tabindex="0"><code>dd if=/dev/urandom of=/dev/sdX bs=1M
 </code></pre><blockquote>
-<p>When you delete a file or format a hard drive you are basically just telling the computer that it can use this portion of the disk again if it is needed. If that portion of the disk is not every written over again. The data will remain indefinitely. So, in order to make deleted data unrecoverable we must write over it.</p></blockquote>
+<p>When you delete a file or format a hard drive you are basically just telling the computer that it can use this portion of the disk again if it is needed. If that portion of the disk is not every written over again. The data will remain indefinitely. So, in order to make deleted data unrecoverable we must write over it.</p>
+</blockquote>
 <blockquote>
-<p>If you are really paranoid or just want to be ultra secure you could write over the drive 7 times with random data. This is the same procedure the US Government uses to secure its own data.</p></blockquote>
+<p>If you are really paranoid or just want to be ultra secure you could write over the drive 7 times with random data. This is the same procedure the US Government uses to secure its own data.</p>
+</blockquote>
 <p>Cadeau, le script associé:</p>
 <pre tabindex="0"><code>#!/bin/bash 
 for n in `seq 7`; do dd if=/dev/urandom of=/dev/sda bs=8b conv=notrunc; done
@@ -361,7 +363,7 @@ while sudo kill -USR1 `pidof dd` ; do sleep 10 ; done
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

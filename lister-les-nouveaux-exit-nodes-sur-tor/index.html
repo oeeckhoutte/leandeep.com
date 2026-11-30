@@ -8,7 +8,9 @@
   content="Olivier Eeckhoutte">
 <meta name="description"
   content="Si comme moi vous vous demandez à quelle fréquence des Exit Nodes sont ajoutés ou retirés du réseau Tor, alors vous aurez la réponse en exécutant le script suivant. Parfois prendre 5 minutes à écrire un script peut nous donner les réponses aux questions dont Google n&rsquo;a pas la réponse.
-Python 3&#43; pip install requests import requests from datetime import datetime from time import sleep TOR_PROXIES_URI = &#34;https://check.torproject.org/torbulkexitlist&#34; previous_ips = set() while True: result = requests.get(TOR_PROXIES_URI).content results = result.decode(&#34;utf-8&#34;).split(&#34;\n&#34;) now = datetime.now() tmp_previous_ips = set() for ip in results: if not ip: continue tmp_previous_ips.add(ip) if ip not in previous_ips: print(f&#34;NEW EXIT NODE DETECTED at {now}: {ip}&#34;) diff_stopped_exit_nodes = previous_ips - tmp_previous_ips if len(list(diff_stopped_exit_nodes)) &gt; 0: print(f&#34;FOLLOWING NODES STOPPED at {now}: {diff_stopped_exit_nodes}&#34;) previous_ips = tmp_previous_ips sleep(60) print(&#34;.&#34;) Lien intéressant pour détecter si on utilise Tor ou non: https://check.torproject.org/
+Python 3&#43;
+pip install requests import requests from datetime import datetime from time import sleep TOR_PROXIES_URI = &#34;https://check.torproject.org/torbulkexitlist&#34; previous_ips = set() while True: result = requests.get(TOR_PROXIES_URI).content results = result.decode(&#34;utf-8&#34;).split(&#34;\n&#34;) now = datetime.now() tmp_previous_ips = set() for ip in results: if not ip: continue tmp_previous_ips.add(ip) if ip not in previous_ips: print(f&#34;NEW EXIT NODE DETECTED at {now}: {ip}&#34;) diff_stopped_exit_nodes = previous_ips - tmp_previous_ips if len(list(diff_stopped_exit_nodes)) &gt; 0: print(f&#34;FOLLOWING NODES STOPPED at {now}: {diff_stopped_exit_nodes}&#34;) previous_ips = tmp_previous_ips sleep(60) print(&#34;.&#34;) Lien intéressant pour détecter si on utilise Tor ou non: https://check.torproject.org/
+Pour spécifier un exit node sur OSX, éditer le fichier vim ~/Library/Application\ Support/TorBrowser-Data/Tor/torrc et ajouter la ligne suivante: ExitNodes IP_NEW_NODE.
 " />
 <meta name="keywords" content="" />
 <meta name="robots" content="noodp" />
@@ -75,7 +77,7 @@ Python 3&#43; pip install requests import requests from datetime import datetime
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,19 +92,23 @@ Python 3&#43; pip install requests import requests from datetime import datetime
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Lister les nouveaux Exit Nodes sur Tor">
-  <meta itemprop="description" content="Si comme moi vous vous demandez à quelle fréquence des Exit Nodes sont ajoutés ou retirés du réseau Tor, alors vous aurez la réponse en exécutant le script suivant. Parfois prendre 5 minutes à écrire un script peut nous donner les réponses aux questions dont Google n’a pas la réponse.
-Python 3&#43; pip install requests import requests from datetime import datetime from time import sleep TOR_PROXIES_URI = &#34;https://check.torproject.org/torbulkexitlist&#34; previous_ips = set() while True: result = requests.get(TOR_PROXIES_URI).content results = result.decode(&#34;utf-8&#34;).split(&#34;\n&#34;) now = datetime.now() tmp_previous_ips = set() for ip in results: if not ip: continue tmp_previous_ips.add(ip) if ip not in previous_ips: print(f&#34;NEW EXIT NODE DETECTED at {now}: {ip}&#34;) diff_stopped_exit_nodes = previous_ips - tmp_previous_ips if len(list(diff_stopped_exit_nodes)) &gt; 0: print(f&#34;FOLLOWING NODES STOPPED at {now}: {diff_stopped_exit_nodes}&#34;) previous_ips = tmp_previous_ips sleep(60) print(&#34;.&#34;) Lien intéressant pour détecter si on utilise Tor ou non: https://check.torproject.org/">
-  <meta itemprop="datePublished" content="2022-05-27T13:50:00+00:00">
-  <meta itemprop="dateModified" content="2022-05-27T13:50:00+00:00">
-  <meta itemprop="wordCount" content="227">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Tips,Security">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Lister les nouveaux Exit Nodes sur Tor">
-  <meta name="twitter:description" content="Si comme moi vous vous demandez à quelle fréquence des Exit Nodes sont ajoutés ou retirés du réseau Tor, alors vous aurez la réponse en exécutant le script suivant. Parfois prendre 5 minutes à écrire un script peut nous donner les réponses aux questions dont Google n’a pas la réponse.
-Python 3&#43; pip install requests import requests from datetime import datetime from time import sleep TOR_PROXIES_URI = &#34;https://check.torproject.org/torbulkexitlist&#34; previous_ips = set() while True: result = requests.get(TOR_PROXIES_URI).content results = result.decode(&#34;utf-8&#34;).split(&#34;\n&#34;) now = datetime.now() tmp_previous_ips = set() for ip in results: if not ip: continue tmp_previous_ips.add(ip) if ip not in previous_ips: print(f&#34;NEW EXIT NODE DETECTED at {now}: {ip}&#34;) diff_stopped_exit_nodes = previous_ips - tmp_previous_ips if len(list(diff_stopped_exit_nodes)) &gt; 0: print(f&#34;FOLLOWING NODES STOPPED at {now}: {diff_stopped_exit_nodes}&#34;) previous_ips = tmp_previous_ips sleep(60) print(&#34;.&#34;) Lien intéressant pour détecter si on utilise Tor ou non: https://check.torproject.org/">
+	<meta itemprop="name" content="Lister les nouveaux Exit Nodes sur Tor">
+	<meta itemprop="description" content="Si comme moi vous vous demandez à quelle fréquence des Exit Nodes sont ajoutés ou retirés du réseau Tor, alors vous aurez la réponse en exécutant le script suivant. Parfois prendre 5 minutes à écrire un script peut nous donner les réponses aux questions dont Google n’a pas la réponse.
+Python 3&#43;
+pip install requests import requests from datetime import datetime from time import sleep TOR_PROXIES_URI = &#34;https://check.torproject.org/torbulkexitlist&#34; previous_ips = set() while True: result = requests.get(TOR_PROXIES_URI).content results = result.decode(&#34;utf-8&#34;).split(&#34;\n&#34;) now = datetime.now() tmp_previous_ips = set() for ip in results: if not ip: continue tmp_previous_ips.add(ip) if ip not in previous_ips: print(f&#34;NEW EXIT NODE DETECTED at {now}: {ip}&#34;) diff_stopped_exit_nodes = previous_ips - tmp_previous_ips if len(list(diff_stopped_exit_nodes)) &gt; 0: print(f&#34;FOLLOWING NODES STOPPED at {now}: {diff_stopped_exit_nodes}&#34;) previous_ips = tmp_previous_ips sleep(60) print(&#34;.&#34;) Lien intéressant pour détecter si on utilise Tor ou non: https://check.torproject.org/
+Pour spécifier un exit node sur OSX, éditer le fichier vim ~/Library/Application\ Support/TorBrowser-Data/Tor/torrc et ajouter la ligne suivante: ExitNodes IP_NEW_NODE.">
+	<meta itemprop="datePublished" content="2022-05-27T13:50:00+00:00">
+	<meta itemprop="dateModified" content="2022-05-27T13:50:00+00:00">
+	<meta itemprop="wordCount" content="227">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Tips,Security">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Lister les nouveaux Exit Nodes sur Tor">
+	<meta name="twitter:description" content="Si comme moi vous vous demandez à quelle fréquence des Exit Nodes sont ajoutés ou retirés du réseau Tor, alors vous aurez la réponse en exécutant le script suivant. Parfois prendre 5 minutes à écrire un script peut nous donner les réponses aux questions dont Google n’a pas la réponse.
+Python 3&#43;
+pip install requests import requests from datetime import datetime from time import sleep TOR_PROXIES_URI = &#34;https://check.torproject.org/torbulkexitlist&#34; previous_ips = set() while True: result = requests.get(TOR_PROXIES_URI).content results = result.decode(&#34;utf-8&#34;).split(&#34;\n&#34;) now = datetime.now() tmp_previous_ips = set() for ip in results: if not ip: continue tmp_previous_ips.add(ip) if ip not in previous_ips: print(f&#34;NEW EXIT NODE DETECTED at {now}: {ip}&#34;) diff_stopped_exit_nodes = previous_ips - tmp_previous_ips if len(list(diff_stopped_exit_nodes)) &gt; 0: print(f&#34;FOLLOWING NODES STOPPED at {now}: {diff_stopped_exit_nodes}&#34;) previous_ips = tmp_previous_ips sleep(60) print(&#34;.&#34;) Lien intéressant pour détecter si on utilise Tor ou non: https://check.torproject.org/
+Pour spécifier un exit node sur OSX, éditer le fichier vim ~/Library/Application\ Support/TorBrowser-Data/Tor/torrc et ajouter la ligne suivante: ExitNodes IP_NEW_NODE.">
 
 
 
@@ -196,7 +202,8 @@ Python 3&#43; pip install requests import requests from datetime import datetime
 <ul>
 <li>Python 3+<br/></li>
 <li><code>pip install requests</code></li>
-</ul></blockquote>
+</ul>
+</blockquote>
 <pre tabindex="0"><code>import requests
 from datetime import datetime
 from time import sleep
@@ -231,7 +238,8 @@ while True:
 <li>
 <p>Pour spécifier un exit node sur OSX, éditer le fichier <code>vim ~/Library/Application\ Support/TorBrowser-Data/Tor/torrc</code> et ajouter la ligne suivante: <code>ExitNodes IP_NEW_NODE</code>.</p>
 </li>
-</ul></blockquote>
+</ul>
+</blockquote>
 <br/>
 <h2 id="raccourci-zshrc">Raccourci .zshrc</h2>
 <pre tabindex="0"><code>update_ip_tor_browser ()
@@ -286,7 +294,7 @@ reset_tor_browser ()
                 <div class="pagination__buttons">
                     
                         <span class="button previous">
-                            <a href="https://leandeep.com/prot%C3%A9ger-votre-site-internet/-web-app-du-scraping/">
+                            <a href="https://leandeep.com/prot%C3%A9ger-votre-site-internet-web-app-du-scraping/">
                                 <span class="button__icon">←</span>
                                 <span class="button__text">Protéger votre site internet/ web app du scraping</span>
                             </a>
@@ -333,7 +341,7 @@ reset_tor_browser ()
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

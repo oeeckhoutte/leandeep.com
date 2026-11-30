@@ -75,7 +75,7 @@ J&rsquo;ai récemment fait un système upgrade et suis passé sur Kubuntu 20.04.
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,18 +90,18 @@ J&rsquo;ai récemment fait un système upgrade et suis passé sur Kubuntu 20.04.
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Installer Tensorflow 2 avec GPU backend avec un eGPU, Kubuntu 20.04 et Docker">
-  <meta itemprop="description" content="Dans deux articles précédents, nous avions vu comment installer Tensorflow 1 et 2 avec GPU support sur Ubuntu 18.04 avec une carte graphique Gefore GTX 1080 ou une plus ancienne carte plus supportée, la Geforce GTX 660 Ti.
+	<meta itemprop="name" content="Installer Tensorflow 2 avec GPU backend avec un eGPU, Kubuntu 20.04 et Docker">
+	<meta itemprop="description" content="Dans deux articles précédents, nous avions vu comment installer Tensorflow 1 et 2 avec GPU support sur Ubuntu 18.04 avec une carte graphique Gefore GTX 1080 ou une plus ancienne carte plus supportée, la Geforce GTX 660 Ti.
 J’ai récemment fait un système upgrade et suis passé sur Kubuntu 20.04. Il est excellant et très stable, je le recommande grandement. Je suis toujours partisan des stations de Deep Learning personnelles (non dans le Cloud). D’un point de vue économique, c’est beaucoup plus rentable d’avoir sa propre station. Il vous faut juste un boitier EGPU 300€ (pour un haut de gamme type Razer), un PC (gratuit, quel dev ou data engineer n’en a pas? Idéalement il vous faudrait un PC secondaire) et un GPU (entre 150€ et 700€ pour une bête voire 1500€ pour un monstre). La location d’une machine avec GPU sur AWS vous revient à minimum $300 par mois (min $0.5/heure * 24h * 7 jours * 4 semaines). Il n’y a pas photo… Après AWS vous permet d’avoir des instances avec plusieurs GPUs, cela peut être utile dans certains cas. Peut-être qu’un build avec plusieurs eGPU pourrait faire l’affaire pour ce use case… Je ne ferai pas l’essai, je n’ai pas ce besoin…">
-  <meta itemprop="datePublished" content="2020-11-15T12:19:00+00:00">
-  <meta itemprop="dateModified" content="2020-11-15T12:19:00+00:00">
-  <meta itemprop="wordCount" content="865">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Featured,Tensorflow,EGPU,Intel Nuc,Data Science,Machine Learning">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Installer Tensorflow 2 avec GPU backend avec un eGPU, Kubuntu 20.04 et Docker">
-  <meta name="twitter:description" content="Dans deux articles précédents, nous avions vu comment installer Tensorflow 1 et 2 avec GPU support sur Ubuntu 18.04 avec une carte graphique Gefore GTX 1080 ou une plus ancienne carte plus supportée, la Geforce GTX 660 Ti.
+	<meta itemprop="datePublished" content="2020-11-15T12:19:00+00:00">
+	<meta itemprop="dateModified" content="2020-11-15T12:19:00+00:00">
+	<meta itemprop="wordCount" content="865">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Featured,Tensorflow,EGPU,Intel Nuc,Data Science,Machine Learning">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Installer Tensorflow 2 avec GPU backend avec un eGPU, Kubuntu 20.04 et Docker">
+	<meta name="twitter:description" content="Dans deux articles précédents, nous avions vu comment installer Tensorflow 1 et 2 avec GPU support sur Ubuntu 18.04 avec une carte graphique Gefore GTX 1080 ou une plus ancienne carte plus supportée, la Geforce GTX 660 Ti.
 J’ai récemment fait un système upgrade et suis passé sur Kubuntu 20.04. Il est excellant et très stable, je le recommande grandement. Je suis toujours partisan des stations de Deep Learning personnelles (non dans le Cloud). D’un point de vue économique, c’est beaucoup plus rentable d’avoir sa propre station. Il vous faut juste un boitier EGPU 300€ (pour un haut de gamme type Razer), un PC (gratuit, quel dev ou data engineer n’en a pas? Idéalement il vous faudrait un PC secondaire) et un GPU (entre 150€ et 700€ pour une bête voire 1500€ pour un monstre). La location d’une machine avec GPU sur AWS vous revient à minimum $300 par mois (min $0.5/heure * 24h * 7 jours * 4 semaines). Il n’y a pas photo… Après AWS vous permet d’avoir des instances avec plusieurs GPUs, cela peut être utile dans certains cas. Peut-être qu’un build avec plusieurs eGPU pourrait faire l’affaire pour ce use case… Je ne ferai pas l’essai, je n’ai pas ce besoin…">
 
 
@@ -213,7 +213,8 @@ sudo sh -c &#39;echo 1 &gt; /sys/bus/thunderbolt/devices/0-1/authorized&#39;
 <p><strong>Installation de Cuda toolkit (ce n&rsquo;est pas Cuda)</strong></p>
 <pre tabindex="0"><code>sudo apt-get install nvidia-cuda-toolkit
 </code></pre><blockquote>
-<p>Si vous utilisez Ubuntu 20.04 et pas Kubuntu 20.04 vous devrez désactiver l&rsquo;utilisation de Wayland en commmentant la ligne suivante <code>#WaylandEnable=false</code> dans le fichier <code>/etc/gdm3/custom.conf</code>.</p></blockquote>
+<p>Si vous utilisez Ubuntu 20.04 et pas Kubuntu 20.04 vous devrez désactiver l&rsquo;utilisation de Wayland en commmentant la ligne suivante <code>#WaylandEnable=false</code> dans le fichier <code>/etc/gdm3/custom.conf</code>.</p>
+</blockquote>
 <br/>
 <p><strong>Installation le driver Nvidia</strong></p>
 <pre tabindex="0"><code># Désinstaller les drivers déjà installés
@@ -397,7 +398,7 @@ python3
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

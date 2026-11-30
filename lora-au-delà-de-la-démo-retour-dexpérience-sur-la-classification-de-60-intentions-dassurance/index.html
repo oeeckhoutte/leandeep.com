@@ -74,7 +74,7 @@
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -89,17 +89,17 @@
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="LoRA au-delà de la démo : retour d&#39;expérience sur la classification de 60 intentions d&#39;assurance">
-  <meta itemprop="description" content="Ce qu&#39;un fine-tuning LoRA peut changer sur un routeur d&#39;intentions, et les choix d&#39;architecture, de données et d&#39;évaluation qui font la différence.">
-  <meta itemprop="datePublished" content="2024-12-18T08:30:00+01:00">
-  <meta itemprop="dateModified" content="2024-12-18T08:30:00+01:00">
-  <meta itemprop="wordCount" content="3405">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Generative AI,LLM,LoRA,Fine-Tuning,MLOps,Machine Learning">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="LoRA au-delà de la démo : retour d&#39;expérience sur la classification de 60 intentions d&#39;assurance">
-  <meta name="twitter:description" content="Ce qu&#39;un fine-tuning LoRA peut changer sur un routeur d&#39;intentions, et les choix d&#39;architecture, de données et d&#39;évaluation qui font la différence.">
+	<meta itemprop="name" content="LoRA au-delà de la démo : retour d&#39;expérience sur la classification de 60 intentions d&#39;assurance">
+	<meta itemprop="description" content="Ce qu&#39;un fine-tuning LoRA peut changer sur un routeur d&#39;intentions, et les choix d&#39;architecture, de données et d&#39;évaluation qui font la différence.">
+	<meta itemprop="datePublished" content="2024-12-18T08:30:00+01:00">
+	<meta itemprop="dateModified" content="2024-12-18T08:30:00+01:00">
+	<meta itemprop="wordCount" content="3405">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Generative AI,LLM,LoRA,Fine-Tuning,MLOps,Machine Learning">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="LoRA au-delà de la démo : retour d&#39;expérience sur la classification de 60 intentions d&#39;assurance">
+	<meta name="twitter:description" content="Ce qu&#39;un fine-tuning LoRA peut changer sur un routeur d&#39;intentions, et les choix d&#39;architecture, de données et d&#39;évaluation qui font la différence.">
 
 
 
@@ -175,7 +175,7 @@
     <main class="post">
 
         <div class="post-info">
-            <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>16 minutes
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>17 minutes
 
             
 
@@ -210,30 +210,30 @@
 <h2 id="pourquoi-lora-et-pourquoi-le-fine-tuning-">Pourquoi LoRA, et pourquoi le fine-tuning ?</h2>
 <p>Avant d&rsquo;entraîner quoi que ce soit, j&rsquo;utilise une règle simple :</p>
 <table>
-  <thead>
-      <tr>
-          <th>Besoin principal</th>
-          <th>Technique à tester en premier</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Ajouter des connaissances qui changent souvent</td>
-          <td>RAG</td>
-      </tr>
-      <tr>
-          <td>Obtenir rapidement un comportement avec quelques exemples</td>
-          <td>Prompting / few-shot</td>
-      </tr>
-      <tr>
-          <td>Apprendre un style, un format ou une frontière de décision stable</td>
-          <td>Fine-tuning supervisé</td>
-      </tr>
-      <tr>
-          <td>Optimiser une préférence entre plusieurs bonnes réponses</td>
-          <td>Entraînement par préférences</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Besoin principal</th>
+					<th>Technique à tester en premier</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Ajouter des connaissances qui changent souvent</td>
+					<td>RAG</td>
+			</tr>
+			<tr>
+					<td>Obtenir rapidement un comportement avec quelques exemples</td>
+					<td>Prompting / few-shot</td>
+			</tr>
+			<tr>
+					<td>Apprendre un style, un format ou une frontière de décision stable</td>
+					<td>Fine-tuning supervisé</td>
+			</tr>
+			<tr>
+					<td>Optimiser une préférence entre plusieurs bonnes réponses</td>
+					<td>Entraînement par préférences</td>
+			</tr>
+	</tbody>
 </table>
 <p>Ici, la taxonomie est stable et la sortie attendue est courte. Le problème consiste à apprendre une décision, pas à retrouver un document. Ajouter un RAG aurait augmenté la latence et la complexité sans traiter directement cette frontière de décision.</p>
 <p>Un fine-tuning complet aurait été techniquement possible sur un petit modèle, mais peu intéressant pour ce cas :</p>
@@ -244,7 +244,7 @@
 <li>le rollback et la gestion de plusieurs versions deviennent plus lourds</li>
 </ul>
 <p>LoRA, pour <strong>Low-Rank Adaptation</strong>, gèle la matrice de poids d&rsquo;origine <code>W</code> et apprend une mise à jour de faible rang :</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>W&#39; = W + (alpha / r) x B x A
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>W&#39; = W + (alpha / r) x B x A
 </span></span></code></pre></div><p>Si <code>W</code> est une grande matrice, <code>A</code> et <code>B</code> sont beaucoup plus petites. Le rang <code>r</code> limite la capacité de cette mise à jour. Pendant l&rsquo;entraînement, seuls les paramètres LoRA reçoivent des gradients ; le modèle de base reste immuable.</p>
 <p>Dans la configuration retenue, l&rsquo;adaptateur représente environ <strong>34,9 millions de paramètres entraînables</strong> sur 1,72 milliard de paramètres uniques, soit <strong>2,03 %</strong>. Ce ratio réduit fortement le coût d&rsquo;optimisation et permet de conserver un modèle de base commun à plusieurs adaptateurs.</p>
 <p>Il faut toutefois éviter un raccourci fréquent : entraîner 2 % des paramètres ne signifie pas consommer 2 % de la mémoire d&rsquo;un fine-tuning complet. Les activations du forward pass restent nécessaires. LoRA réduit surtout les gradients, les états de l&rsquo;optimiseur et le volume des checkpoints.</p>
@@ -263,30 +263,30 @@
 <p>Le scénario ASSURANCE60 contient 8 400 exemples de train, 1 500 exemples de validation et 3 000 exemples de test, soit 50 demandes par intention dans le test. Les partitions sont figées avant le lancement de l&rsquo;entraînement.</p>
 <p>Après normalisation et contrôle :</p>
 <table>
-  <thead>
-      <tr>
-          <th>Partition</th>
-          <th style="text-align: right">Nombre d&rsquo;exemples</th>
-          <th>Usage</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Train</td>
-          <td style="text-align: right">8 400</td>
-          <td>Calcul des gradients</td>
-      </tr>
-      <tr>
-          <td>Validation</td>
-          <td style="text-align: right">1 500</td>
-          <td>Choix du checkpoint et des hyperparamètres</td>
-      </tr>
-      <tr>
-          <td>Test gelé</td>
-          <td style="text-align: right">3 000</td>
-          <td>Mesure finale, une fois les choix figés</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Partition</th>
+					<th style="text-align: right">Nombre d&rsquo;exemples</th>
+					<th>Usage</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Train</td>
+					<td style="text-align: right">8 400</td>
+					<td>Calcul des gradients</td>
+			</tr>
+			<tr>
+					<td>Validation</td>
+					<td style="text-align: right">1 500</td>
+					<td>Choix du checkpoint et des hyperparamètres</td>
+			</tr>
+			<tr>
+					<td>Test gelé</td>
+					<td style="text-align: right">3 000</td>
+					<td>Mesure finale, une fois les choix figés</td>
+			</tr>
+	</tbody>
 </table>
 <p>Pendant la préparation, les textes identiques associés à des labels incompatibles sont mis en quarantaine, les doublons internes sont retirés du train et tout chevauchement avec le test est bloqué. Le test gelé reste ensuite inchangé afin de ne pas fabriquer un benchmark plus favorable.</p>
 <p>J&rsquo;ai appliqué deux niveaux de détection :</p>
@@ -299,7 +299,7 @@
 <br/>
 <h2 id="le-contrat-de-sortie-fait-partie-du-modèle">Le contrat de sortie fait partie du modèle</h2>
 <p>Le modèle reçoit la demande, la liste contrôlée des intentions et l&rsquo;instruction de répondre avec un seul objet JSON :</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;intent&#34;</span>: <span style="color:#e6db74">&#34;suivi_indemnisation&#34;</span>}
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;intent&#34;</span>: <span style="color:#e6db74">&#34;suivi_indemnisation&#34;</span>}
 </span></span></code></pre></div><p>La cible d&rsquo;entraînement contient uniquement la réponse de l&rsquo;assistant. Les tokens du prompt sont masqués dans la loss. Autrement dit, le modèle apprend à produire le label attendu ; il n&rsquo;est pas récompensé pour recopier l&rsquo;instruction ou la taxonomie.</p>
 <p>Le protocole conserve exactement le même prompt, le même tokenizer et le même décodage pour le modèle de base et le modèle adapté :</p>
 <ul>
@@ -313,7 +313,7 @@
 <h2 id="configuration-du-fine-tuning">Configuration du fine-tuning</h2>
 <p>Le modèle de base du scénario est un causal LM open-weight compact de 1,7 milliard de paramètres, chargé en BF16 et désigné par <code>base-1.7B</code>. Dans une implémentation réelle, son identifiant, sa révision, les hashes du tokenizer et les poids doivent être figés dans le registre d&rsquo;expérimentation.</p>
 <p>La configuration principale était la suivante :</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">precision</span>: <span style="color:#ae81ff">bf16</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">precision</span>: <span style="color:#ae81ff">bf16</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">max_sequence_length</span>: <span style="color:#ae81ff">1024</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">seed</span>: <span style="color:#ae81ff">42</span>
 </span></span><span style="display:flex;"><span>
@@ -342,7 +342,7 @@
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">evaluate_every</span>: <span style="color:#ae81ff">200</span>
 </span></span><span style="display:flex;"><span>  <span style="color:#f92672">save_every</span>: <span style="color:#ae81ff">200</span>
 </span></span></code></pre></div><p>Avec PEFT, le coeur de la configuration ressemble à ceci :</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> peft <span style="color:#f92672">import</span> LoraConfig, TaskType, get_peft_model
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> peft <span style="color:#f92672">import</span> LoraConfig, TaskType, get_peft_model
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>lora_config <span style="color:#f92672">=</span> LoraConfig(
 </span></span><span style="display:flex;"><span>    r<span style="color:#f92672">=</span><span style="color:#ae81ff">32</span>,
@@ -366,51 +366,51 @@
 </span></span></code></pre></div><p>Le choix du rang 32 n&rsquo;est pas une best practice universelle. Avec 60 classes proches et un modèle compact, je voulais donner suffisamment de capacité à l&rsquo;adaptateur. Sur une taxonomie de dix intentions bien séparées, un rang 8 ou 16 pourrait suffire. La bonne démarche consiste à tester quelques valeurs sous un budget fixe et à sélectionner sur la validation.</p>
 <p>J&rsquo;ai ciblé les projections d&rsquo;attention et les couches linéaires du MLP. Cibler seulement <code>q_proj</code> et <code>v_proj</code> réduit encore le nombre de paramètres, mais peut limiter l&rsquo;adaptation sur une tâche qui demande une séparation sémantique fine. Ce choix doit lui aussi être évalué, pas adopté par habitude.</p>
 <p>Le <strong>batch effectif de 8</strong> vient de deux exemples traités simultanément et de quatre accumulations de gradients :</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>batch effectif = micro-batch 2 x accumulation 4 = 8 exemples
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>batch effectif = micro-batch 2 x accumulation 4 = 8 exemples
 </span></span></code></pre></div><p>Une mise à jour de l&rsquo;optimiseur intervient donc après huit exemples. À 1 200 mises à jour, le modèle a vu environ 9 600 exemples, soit 1,14 passage sur les 8 400 exemples de train. Compter les mises à jour sans les relier au batch effectif et à la taille du dataset ne permet pas de comparer deux entraînements.</p>
 <br/>
 <h2 id="la-validation-choisit-le-checkpoint-le-test-ne-choisit-rien">La validation choisit le checkpoint, le test ne choisit rien</h2>
 <p>Pour limiter le coût de génération pendant l&rsquo;entraînement, le protocole utilise un sous-ensemble de validation équilibré : quatre exemples par classe, soit 240 demandes identiques pour chaque checkpoint.</p>
 <table>
-  <thead>
-      <tr>
-          <th style="text-align: right">Mise à jour</th>
-          <th style="text-align: right">Accuracy validation</th>
-          <th style="text-align: right">Macro-F1 validation</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td style="text-align: right">200</td>
-          <td style="text-align: right">77,92 %</td>
-          <td style="text-align: right">76,88 %</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">400</td>
-          <td style="text-align: right">85,42 %</td>
-          <td style="text-align: right">84,97 %</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">600</td>
-          <td style="text-align: right">89,17 %</td>
-          <td style="text-align: right">88,65 %</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">800</td>
-          <td style="text-align: right">90,83 %</td>
-          <td style="text-align: right">90,55 %</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">1 000</td>
-          <td style="text-align: right">91,67 %</td>
-          <td style="text-align: right">91,51 %</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">1 200</td>
-          <td style="text-align: right"><strong>92,92 %</strong></td>
-          <td style="text-align: right"><strong>92,74 %</strong></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th style="text-align: right">Mise à jour</th>
+					<th style="text-align: right">Accuracy validation</th>
+					<th style="text-align: right">Macro-F1 validation</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: right">200</td>
+					<td style="text-align: right">77,92 %</td>
+					<td style="text-align: right">76,88 %</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">400</td>
+					<td style="text-align: right">85,42 %</td>
+					<td style="text-align: right">84,97 %</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">600</td>
+					<td style="text-align: right">89,17 %</td>
+					<td style="text-align: right">88,65 %</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">800</td>
+					<td style="text-align: right">90,83 %</td>
+					<td style="text-align: right">90,55 %</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">1 000</td>
+					<td style="text-align: right">91,67 %</td>
+					<td style="text-align: right">91,51 %</td>
+			</tr>
+			<tr>
+					<td style="text-align: right">1 200</td>
+					<td style="text-align: right"><strong>92,92 %</strong></td>
+					<td style="text-align: right"><strong>92,74 %</strong></td>
+			</tr>
+	</tbody>
 </table>
 <p>Dans le scénario, le checkpoint 1 200 est retenu avant l&rsquo;ouverture des résultats du test. La courbe progresse encore ; 1 200 représente donc une limite de budget expérimental, pas la preuve d&rsquo;un optimum mathématique. La suite logique consiste à prolonger un run contrôlé, puis à sélectionner à nouveau sur validation.</p>
 <p>La <strong>train loss seule ne répond pas</strong> à la question &ldquo;quel checkpoint dois-je déployer ?&rdquo;. Elle mesure la capacité à prédire les tokens cibles sur les exemples d&rsquo;entraînement. Elle peut continuer à baisser alors que :</p>
@@ -426,34 +426,34 @@
 <h2 id="résultats-sur-le-test-gelé">Résultats sur le test gelé</h2>
 <p>Les trois méthodes du scénario ont été évaluées sur les mêmes 3 000 demandes du test gelé :</p>
 <table>
-  <thead>
-      <tr>
-          <th>Méthode</th>
-          <th style="text-align: right">Accuracy</th>
-          <th style="text-align: right">Macro-F1</th>
-          <th style="text-align: right">JSON valide</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>base-1.7B</code>, sans adaptation</td>
-          <td style="text-align: right">50,07 %</td>
-          <td style="text-align: right">49,11 %</td>
-          <td style="text-align: right">96,63 %</td>
-      </tr>
-      <tr>
-          <td><code>base-1.7B</code> + LoRA</td>
-          <td style="text-align: right"><strong>92,00 %</strong></td>
-          <td style="text-align: right"><strong>91,98 %</strong></td>
-          <td style="text-align: right"><strong>99,97 %</strong></td>
-      </tr>
-      <tr>
-          <td>TF-IDF + régression logistique</td>
-          <td style="text-align: right">90,20 %</td>
-          <td style="text-align: right">90,17 %</td>
-          <td style="text-align: right">100 %</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Méthode</th>
+					<th style="text-align: right">Accuracy</th>
+					<th style="text-align: right">Macro-F1</th>
+					<th style="text-align: right">JSON valide</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>base-1.7B</code>, sans adaptation</td>
+					<td style="text-align: right">50,07 %</td>
+					<td style="text-align: right">49,11 %</td>
+					<td style="text-align: right">96,63 %</td>
+			</tr>
+			<tr>
+					<td><code>base-1.7B</code> + LoRA</td>
+					<td style="text-align: right"><strong>92,00 %</strong></td>
+					<td style="text-align: right"><strong>91,98 %</strong></td>
+					<td style="text-align: right"><strong>99,97 %</strong></td>
+			</tr>
+			<tr>
+					<td>TF-IDF + régression logistique</td>
+					<td style="text-align: right">90,20 %</td>
+					<td style="text-align: right">90,17 %</td>
+					<td style="text-align: right">100 %</td>
+			</tr>
+	</tbody>
 </table>
 <p>Le gain apparié présenté dans le scénario est de <strong>41,93 points d&rsquo;accuracy</strong>. Sur les 3 000 demandes :</p>
 <ul>
@@ -498,7 +498,7 @@
 <br/>
 <h2 id="reproductibilité--un-adaptateur-seul-ne-suffit-pas">Reproductibilité : un adaptateur seul ne suffit pas</h2>
 <p>Un fichier d&rsquo;adaptateur n&rsquo;est pas un modèle autonome. Son identité dépend de plusieurs artefacts :</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>modèle déployé
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>modèle déployé
 </span></span><span style="display:flex;"><span>  = base model à une révision précise
 </span></span><span style="display:flex;"><span>  + tokenizer et chat template
 </span></span><span style="display:flex;"><span>  + adaptateur LoRA
@@ -543,18 +543,21 @@
 <li>comparer les rangs 8, 16 et 32 sous le même budget</li>
 </ul>
 <blockquote>
-<p>C&rsquo;est-à-dire entraîner trois adaptateurs qui ne diffèrent que par leur rang LoRA, en conservant le même dataset, les mêmes partitions, la même seed, le même nombre d&rsquo;exemples vus et le même protocole d&rsquo;évaluation. Le rang contrôle la capacité de l&rsquo;adaptateur : un rang plus élevé ajoute des paramètres entraînables et peut mieux apprendre des distinctions complexes, mais il consomme davantage de mémoire et peut surapprendre. L&rsquo;objectif est de retenir le plus petit rang qui atteint une qualité comparable au meilleur résultat</p></blockquote>
+<p>C&rsquo;est-à-dire entraîner trois adaptateurs qui ne diffèrent que par leur rang LoRA, en conservant le même dataset, les mêmes partitions, la même seed, le même nombre d&rsquo;exemples vus et le même protocole d&rsquo;évaluation. Le rang contrôle la capacité de l&rsquo;adaptateur : un rang plus élevé ajoute des paramètres entraînables et peut mieux apprendre des distinctions complexes, mais il consomme davantage de mémoire et peut surapprendre. L&rsquo;objectif est de retenir le plus petit rang qui atteint une qualité comparable au meilleur résultat</p>
+</blockquote>
 <ul>
 <li>mesurer un LoRA attention-only face à attention + MLP</li>
 </ul>
 <blockquote>
-<p>C&rsquo;est-à-dire comparer un adaptateur placé uniquement sur les projections d&rsquo;attention (<code>q_proj</code>, <code>k_proj</code>, <code>v_proj</code>, <code>o_proj</code>) avec un adaptateur également placé sur les projections du MLP (<code>gate_proj</code>, <code>up_proj</code>, <code>down_proj</code>). La première variante entraîne moins de paramètres. La seconde donne au modèle plus de capacité pour transformer les représentations internes. La comparaison permet de vérifier si le gain de qualité justifie le coût supplémentaire en mémoire, en temps d&rsquo;entraînement et en taille d&rsquo;adaptateur</p></blockquote>
+<p>C&rsquo;est-à-dire comparer un adaptateur placé uniquement sur les projections d&rsquo;attention (<code>q_proj</code>, <code>k_proj</code>, <code>v_proj</code>, <code>o_proj</code>) avec un adaptateur également placé sur les projections du MLP (<code>gate_proj</code>, <code>up_proj</code>, <code>down_proj</code>). La première variante entraîne moins de paramètres. La seconde donne au modèle plus de capacité pour transformer les représentations internes. La comparaison permet de vérifier si le gain de qualité justifie le coût supplémentaire en mémoire, en temps d&rsquo;entraînement et en taille d&rsquo;adaptateur</p>
+</blockquote>
 <ul>
 <li>tester QLoRA NF4 séparément, avec les mêmes seeds et partitions</li>
 <li>mesurer la latence et le débit dans le serveur d&rsquo;inférence réel</li>
 </ul>
 <blockquote>
-<p>C&rsquo;est-à-dire servir le modèle de base et l&rsquo;adaptateur avec <a href="https://github.com/vllm-project/vllm/releases/tag/v0.6.4">vLLM 0.6.4</a> puis lancer le script <a href="https://github.com/vllm-project/vllm/blob/v0.6.4/benchmarks/benchmark_serving.py"><code>benchmarks/benchmark_serving.py</code></a> provenant du même tag. Le test doit rejouer des prompts ASSURANCE60 représentatifs après une phase de chauffe, avec plusieurs niveaux de concurrence et de requêtes par seconde. Pour ce classifieur aux réponses très courtes, les métriques principales sont la latence de bout en bout aux percentiles p50, p95 et p99, le nombre de requêtes traitées par seconde et le taux d&rsquo;erreur. Le TTFT, le temps par token et le débit en tokens par seconde restent utiles pour comparer le comportement du serveur, mais ils sont moins déterminants que les requêtes par seconde sur ce cas d&rsquo;usage</p></blockquote>
+<p>C&rsquo;est-à-dire servir le modèle de base et l&rsquo;adaptateur avec <a href="https://github.com/vllm-project/vllm/releases/tag/v0.6.4">vLLM 0.6.4</a> puis lancer le script <a href="https://github.com/vllm-project/vllm/blob/v0.6.4/benchmarks/benchmark_serving.py"><code>benchmarks/benchmark_serving.py</code></a> provenant du même tag. Le test doit rejouer des prompts ASSURANCE60 représentatifs après une phase de chauffe, avec plusieurs niveaux de concurrence et de requêtes par seconde. Pour ce classifieur aux réponses très courtes, les métriques principales sont la latence de bout en bout aux percentiles p50, p95 et p99, le nombre de requêtes traitées par seconde et le taux d&rsquo;erreur. Le TTFT, le temps par token et le débit en tokens par seconde restent utiles pour comparer le comportement du serveur, mais ils sont moins déterminants que les requêtes par seconde sur ce cas d&rsquo;usage</p>
+</blockquote>
 <ul>
 <li>répéter l&rsquo;expérience sur plusieurs seeds</li>
 <li>faire annoter les cas ambigus par plusieurs experts métier</li>
@@ -645,7 +648,7 @@
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

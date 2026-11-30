@@ -78,7 +78,7 @@ import time import os import sys import argparse from watchdog.observers import 
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -93,21 +93,21 @@ import time import os import sys import argparse from watchdog.observers import 
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Surveiller et redémarrer un script Python dès qu&#39;un fichier est modifié">
-  <meta itemprop="description" content="On peut utiliser watchdog pour surveiller les modifications des fichiers et relancer automatiquement un module/script lorsque des modifications sont détectées. Voici un exemple complet:
+	<meta itemprop="name" content="Surveiller et redémarrer un script Python dès qu&#39;un fichier est modifié">
+	<meta itemprop="description" content="On peut utiliser watchdog pour surveiller les modifications des fichiers et relancer automatiquement un module/script lorsque des modifications sont détectées. Voici un exemple complet:
 Pré-requis pip install watchdog
 Créer un script de surveillance Tracker un fichier.py
 Créer par exemple un fichier appelé run_and_reload.py
 import time import os import sys import argparse from watchdog.observers import Observer from watchdog.events import FileSystemEventHandler class TargetFileHandler(FileSystemEventHandler): def __init__(self, target_file): self.target_file = os.path.abspath(target_file) def on_modified(self, event): if os.path.abspath(event.src_path) == self.target_file: print(f&#34;[MODIFIED] {event.src_path}&#34;) def on_deleted(self, event): if os.path.abspath(event.src_path) == self.target_file: print(f&#34;[DELETED] {event.src_path}&#34;) def on_created(self, event): if os.path.abspath(event.src_path) == self.target_file: print(f&#34;[CREATED] {event.src_path}&#34;) def main(): parser = argparse.ArgumentParser(description=&#34;Monitor a .py file for changes.&#34;) parser.add_argument(&#34;file&#34;, help=&#34;Path to the .py file to monitor&#34;) parser.add_argument(&#34;-d&#34;, &#34;--directory&#34;, help=&#34;Directory to monitor (default: file&#39;s directory)&#34;) args = parser.parse_args() file_path = os.path.abspath(args.file) if not os.path.isfile(file_path): print(f&#34;Error: File &#39;{file_path}&#39; does not exist.&#34;) sys.exit(1) # Use the provided directory or fallback to the file&#39;s directory directory_to_watch = os.path.abspath(args.directory) if args.directory else os.path.dirname(file_path) if not os.path.isdir(directory_to_watch): print(f&#34;Error: Directory &#39;{directory_to_watch}&#39; does not exist.&#34;) sys.exit(1) event_handler = TargetFileHandler(file_path) observer = Observer() observer.schedule(event_handler, path=directory_to_watch, recursive=False) observer.start() print(f&#34;⏳ Monitoring: {file_path}&#34;) print(f&#34;📁 Watched directory: {directory_to_watch}&#34;) print(&#34;🔔 Press Ctrl&#43;C to stop&#34;) try: while True: time.sleep(1) except KeyboardInterrupt: observer.stop() print(&#34;\nStopping monitor...&#34;) observer.join() if __name__ == &#34;__main__&#34;: main() Usage:">
-  <meta itemprop="datePublished" content="2025-01-11T23:32:00+02:00">
-  <meta itemprop="dateModified" content="2025-01-11T23:32:00+02:00">
-  <meta itemprop="wordCount" content="450">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Tips,Python">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Surveiller et redémarrer un script Python dès qu&#39;un fichier est modifié">
-  <meta name="twitter:description" content="On peut utiliser watchdog pour surveiller les modifications des fichiers et relancer automatiquement un module/script lorsque des modifications sont détectées. Voici un exemple complet:
+	<meta itemprop="datePublished" content="2025-01-11T23:32:00+02:00">
+	<meta itemprop="dateModified" content="2025-01-11T23:32:00+02:00">
+	<meta itemprop="wordCount" content="450">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Tips,Python">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Surveiller et redémarrer un script Python dès qu&#39;un fichier est modifié">
+	<meta name="twitter:description" content="On peut utiliser watchdog pour surveiller les modifications des fichiers et relancer automatiquement un module/script lorsque des modifications sont détectées. Voici un exemple complet:
 Pré-requis pip install watchdog
 Créer un script de surveillance Tracker un fichier.py
 Créer par exemple un fichier appelé run_and_reload.py
@@ -458,7 +458,7 @@ Et voilà, aussi simple que cela.</p>
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

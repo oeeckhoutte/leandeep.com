@@ -989,6 +989,23 @@ function new_release {
 
 <br/>
 
+## Worktree 
+
+*Depuis main*
+```
+git worktree list
+git worktree add ../ma-nouvelle-branche-dir-sample ma-nouvelle-branche
+git worktree list
+cd ../ma-nouvelle-branche-dir-sample
+# use git as usual
+# Once merged
+git worktree remove ../ma-nouvelle-branche-dir-sample
+git worktree list
+```
+
+
+<br/>
+
 ## Convertir la remote URL de HTTPS en SSH et vice-versa
 
 ```

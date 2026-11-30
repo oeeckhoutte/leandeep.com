@@ -75,7 +75,7 @@ Schéma visuel Thread principal (async) Thread bloquant | | | spawn_blocking() -
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,18 +90,18 @@ Schéma visuel Thread principal (async) Thread bloquant | | | spawn_blocking() -
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Exécution de code bloquant dans un runtime async en Rust">
-  <meta itemprop="description" content="Introduction Dans cet article nous allons voir comment exécuter du code bloquant dans un runtime async en Rust.
+	<meta itemprop="name" content="Exécution de code bloquant dans un runtime async en Rust">
+	<meta itemprop="description" content="Introduction Dans cet article nous allons voir comment exécuter du code bloquant dans un runtime async en Rust.
 Schéma visuel Thread principal (async) Thread bloquant | | | spawn_blocking() -----------------------&gt; | | (retourne immédiatement) | | | get_btc_stablecoin_pairs_sync() | .await | (appel synchrone à Binance) | (attend sans bloquer) | | | (traitement...) | &lt;--------------------------------------- | | (résultat reçu) | | | | .map_err() - gère JoinError | | .map_err() - gère erreur métier | | | v v Example de code let btc_pairs = tokio::task::spawn_blocking(get_btc_stablecoin_pairs_sync) .await .map_err(|e| format!(&#34;Task join error: {}&#34;, e))? .map_err(|e| format!(&#34;Error getting pairs: {}&#34;, e))?; Equivalent avec annotations:">
-  <meta itemprop="datePublished" content="2023-02-03T21:19:00+00:00">
-  <meta itemprop="dateModified" content="2023-02-03T21:19:00+00:00">
-  <meta itemprop="wordCount" content="350">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Rust">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Exécution de code bloquant dans un runtime async en Rust">
-  <meta name="twitter:description" content="Introduction Dans cet article nous allons voir comment exécuter du code bloquant dans un runtime async en Rust.
+	<meta itemprop="datePublished" content="2023-02-03T21:19:00+00:00">
+	<meta itemprop="dateModified" content="2023-02-03T21:19:00+00:00">
+	<meta itemprop="wordCount" content="350">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Rust">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Exécution de code bloquant dans un runtime async en Rust">
+	<meta name="twitter:description" content="Introduction Dans cet article nous allons voir comment exécuter du code bloquant dans un runtime async en Rust.
 Schéma visuel Thread principal (async) Thread bloquant | | | spawn_blocking() -----------------------&gt; | | (retourne immédiatement) | | | get_btc_stablecoin_pairs_sync() | .await | (appel synchrone à Binance) | (attend sans bloquer) | | | (traitement...) | &lt;--------------------------------------- | | (résultat reçu) | | | | .map_err() - gère JoinError | | .map_err() - gère erreur métier | | | v v Example de code let btc_pairs = tokio::task::spawn_blocking(get_btc_stablecoin_pairs_sync) .await .map_err(|e| format!(&#34;Task join error: {}&#34;, e))? .map_err(|e| format!(&#34;Error getting pairs: {}&#34;, e))?; Equivalent avec annotations:">
 
 
@@ -219,7 +219,8 @@ Schéma visuel Thread principal (async) Thread bloquant | | | spawn_blocking() -
 </code></pre><br/>
 <p><strong>Equivalent avec annotations:</strong></p>
 <blockquote>
-<p>Décomposition étape par étape</p></blockquote>
+<p>Décomposition étape par étape</p>
+</blockquote>
 <pre tabindex="0"><code>pub async fn stream_btc_stablecoin_pairs() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     log::info!(&#34;Fetching BTC/stablecoin pairs...&#34;);
     
@@ -359,7 +360,7 @@ Schéma visuel Thread principal (async) Thread bloquant | | | spawn_blocking() -
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

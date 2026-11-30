@@ -77,7 +77,7 @@ Voici à quoi ressmeble mon Vagrantfile:
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -92,20 +92,20 @@ Voici à quoi ressmeble mon Vagrantfile:
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Créer une VM de dev sec avec Vagrant">
-  <meta itemprop="description" content="Si vous faites du développement Ansible et que vous avez besoin de tester rapidement votre playbook sur une VM “jetable” vous pouvez utiliser Vagrant.
+	<meta itemprop="name" content="Créer une VM de dev sec avec Vagrant">
+	<meta itemprop="description" content="Si vous faites du développement Ansible et que vous avez besoin de tester rapidement votre playbook sur une VM “jetable” vous pouvez utiliser Vagrant.
 Pour ce faire, rien de plus simple. Il vous suffit de créer un ficher Vagrantfile dans le répertoire de votre projet. Cela permettra de le backuper au passage et d’exécuter la commande vagrant up.
 Sur votre machine il faudra que Virtualbox soit installé en amont.
 Voici à quoi ressmeble mon Vagrantfile:">
-  <meta itemprop="datePublished" content="2017-12-01T13:49:00+00:00">
-  <meta itemprop="dateModified" content="2017-12-01T13:49:00+00:00">
-  <meta itemprop="wordCount" content="863">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Security,Vagrant">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Créer une VM de dev sec avec Vagrant">
-  <meta name="twitter:description" content="Si vous faites du développement Ansible et que vous avez besoin de tester rapidement votre playbook sur une VM “jetable” vous pouvez utiliser Vagrant.
+	<meta itemprop="datePublished" content="2017-12-01T13:49:00+00:00">
+	<meta itemprop="dateModified" content="2017-12-01T13:49:00+00:00">
+	<meta itemprop="wordCount" content="863">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Security,Vagrant">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Créer une VM de dev sec avec Vagrant">
+	<meta name="twitter:description" content="Si vous faites du développement Ansible et que vous avez besoin de tester rapidement votre playbook sur une VM “jetable” vous pouvez utiliser Vagrant.
 Pour ce faire, rien de plus simple. Il vous suffit de créer un ficher Vagrantfile dans le répertoire de votre projet. Cela permettra de le backuper au passage et d’exécuter la commande vagrant up.
 Sur votre machine il faudra que Virtualbox soit installé en amont.
 Voici à quoi ressmeble mon Vagrantfile:">
@@ -275,7 +275,8 @@ end
 </code></pre><p>Une fois la VM provisionnée, il suffit de faire un <code>vagrant ssh</code> pour s&rsquo;y connecter.</p>
 <p>Copiez la clé publique de votre MAC sur votre VM pour pourrez faire un SSH (utilisateur vagrant par défaut) dessus et exécuter vos playbooks via Ansible.</p>
 <blockquote>
-<p>Pour vous connecter en tant que <code>root</code>, il faudra modifier le fichier de configuration <code>/etc/ssh/sshd_config</code> et fixer le paramètre <code>PermitRootLogin</code> à <code>yes</code>.</p></blockquote>
+<p>Pour vous connecter en tant que <code>root</code>, il faudra modifier le fichier de configuration <code>/etc/ssh/sshd_config</code> et fixer le paramètre <code>PermitRootLogin</code> à <code>yes</code>.</p>
+</blockquote>
 <p>Pour stopper et effacer une VM vous pouvez utiliser la commande suivante <code>vagrant halt &amp;&amp; vagrant destroy -f</code>.</p>
 <br/>
 <p>Voici un autre Vagrantfile pour la distro Kali pour tester la sécurité de vos applications&hellip;</p>
@@ -308,7 +309,8 @@ Vagrant.configure(&#34;2&#34;) do |config|
   SHELL
 end
 </code></pre><blockquote>
-<p><code>vagrant reload</code> permet de prendre en compte le changement de configuration du Vagrantfile sans devoir détruire et recréer le VM.</p></blockquote>
+<p><code>vagrant reload</code> permet de prendre en compte le changement de configuration du Vagrantfile sans devoir détruire et recréer le VM.</p>
+</blockquote>
 <blockquote>
 <p>Les options suivantes peuvent également servir:</p>
 <pre tabindex="0"><code>vagrant provision  # provision the powered on VM
@@ -316,19 +318,25 @@ vagrant up --provision  # when VM is powered off, power it on then provision
 vagrant reload --provision  # reboot the VM then provision
 </code></pre></blockquote>
 <blockquote>
-<p>Pour utiliser <code>ansible-console</code> sur cette nouvelle VM et spécifier un utilisateur on peut utiliser la commande suivante <code> ansible-console -i ./ansible/inventory/local --become -u root</code></p></blockquote>
+<p>Pour utiliser <code>ansible-console</code> sur cette nouvelle VM et spécifier un utilisateur on peut utiliser la commande suivante <code> ansible-console -i ./ansible/inventory/local --become -u root</code></p>
+</blockquote>
 <blockquote>
-<p>Default credentials: root/toor</p></blockquote>
+<p>Default credentials: root/toor</p>
+</blockquote>
 <blockquote>
 <p>Allow SSH to Remote Kali: <br/>
 On local PC: <code>ssh-keygen -R ip_remote_kali</code> <br/>
-Editer <code>/etc/ssh/sshd_config</code>, ajouter la ligne suivante <code>PermitRootLogin yes</code> et restart SSH <code>/etc/init.d/ssh restart</code></p></blockquote>
+Editer <code>/etc/ssh/sshd_config</code>, ajouter la ligne suivante <code>PermitRootLogin yes</code> et restart SSH <code>/etc/init.d/ssh restart</code></p>
+</blockquote>
 <blockquote>
-<p>Ouvrir File Manager en mode admin: <code>sudo thunar</code></p></blockquote>
+<p>Ouvrir File Manager en mode admin: <code>sudo thunar</code></p>
+</blockquote>
 <blockquote>
-<p>Pour installer vagrant sur OSX: <code>brew cask install vagrant</code></p></blockquote>
+<p>Pour installer vagrant sur OSX: <code>brew cask install vagrant</code></p>
+</blockquote>
 <blockquote>
-<p>Box Ubuntu utiliser &ldquo;ubuntu/bionic64&rdquo;</p></blockquote>
+<p>Box Ubuntu utiliser &ldquo;ubuntu/bionic64&rdquo;</p>
+</blockquote>
 
             </div>
         </article>
@@ -402,7 +410,7 @@ Editer <code>/etc/ssh/sshd_config</code>, ajouter la ligne suivante <code>Permit
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

@@ -75,7 +75,7 @@ import ccxt import calendar from datetime import datetime import pandas as pd im
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -90,18 +90,18 @@ import ccxt import calendar from datetime import datetime import pandas as pd im
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Retourner un dataframe OHLCV des tickers Binance à partir de CCTX">
-  <meta itemprop="description" content="Petit tip du jour de minutes. Voici comment convertir les données OHLCV de Binance obtenues grâce à CCTX en dataframe.
+	<meta itemprop="name" content="Retourner un dataframe OHLCV des tickers Binance à partir de CCTX">
+	<meta itemprop="description" content="Petit tip du jour de minutes. Voici comment convertir les données OHLCV de Binance obtenues grâce à CCTX en dataframe.
 import ccxt import calendar from datetime import datetime import pandas as pd import numpy as np from typing import List binance = ccxt.binance() def min_ohlcv(dt: datetime, pair: str, limit: int) -&gt; list: # UTC native object since = calendar.timegm(dt.utctimetuple()) * 1000 ohlcv1 = binance.fetch_ohlcv( symbol=pair, timeframe=&#34;1m&#34;, since=since, limit=limit ) ohlcv2 = binance.fetch_ohlcv( symbol=pair, timeframe=&#34;1m&#34;, since=since, limit=limit ) ohlcv = ohlcv1 &#43; ohlcv2 return ohlcv def ohlcv(dt: List[str], pair: str, period: str = &#34;1d&#34;) -&gt; pd.DataFrame: ohlcv = [] limit = 1000 if period == &#34;1m&#34;: limit = 720 elif period == &#34;1d&#34;: limit = 365 elif period == &#34;1h&#34;: limit = 24 elif period == &#34;5m&#34;: limit = 288 for i in dt: start_dt = datetime.strptime(i, &#34;%Y%m%d&#34;) since = calendar.timegm(start_dt.utctimetuple()) * 1000 if period == &#34;1m&#34;: ohlcv.extend(min_ohlcv(start_dt, pair, limit)) else: ohlcv.extend( binance.fetch_ohlcv( symbol=pair, timeframe=period, since=since, limit=limit ) ) df = pd.DataFrame( ohlcv, columns=[&#34;Date&#34;, &#34;Open&#34;, &#34;High&#34;, &#34;Low&#34;, &#34;Close&#34;, &#34;Volume&#34;], ) df[&#34;Date&#34;] = [ datetime.fromtimestamp(float(time) / 1000) for time in df[&#34;Date&#34;] ] df[&#34;Open&#34;] = df[&#34;Open&#34;].astype(np.float64) df[&#34;High&#34;] = df[&#34;High&#34;].astype(np.float64) df[&#34;Low&#34;] = df[&#34;Low&#34;].astype(np.float64) df[&#34;Close&#34;] = df[&#34;Close&#34;].astype(np.float64) df[&#34;Volume&#34;] = df[&#34;Volume&#34;].astype(np.float64) df.set_index(&#34;Date&#34;, inplace=True) return df dt = [&#34;20190101&#34;, &#34;20200101&#34;] df = ohlcv(dt, &#34;BTC/USDT&#34;, &#34;1m&#34;) print(df.head()) Résultat:">
-  <meta itemprop="datePublished" content="2023-01-14T07:00:00+02:00">
-  <meta itemprop="dateModified" content="2023-01-14T07:00:00+02:00">
-  <meta itemprop="wordCount" content="251">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Python_tips,Tips,AlgoTrading">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Retourner un dataframe OHLCV des tickers Binance à partir de CCTX">
-  <meta name="twitter:description" content="Petit tip du jour de minutes. Voici comment convertir les données OHLCV de Binance obtenues grâce à CCTX en dataframe.
+	<meta itemprop="datePublished" content="2023-01-14T07:00:00+02:00">
+	<meta itemprop="dateModified" content="2023-01-14T07:00:00+02:00">
+	<meta itemprop="wordCount" content="251">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Python_tips,Tips,AlgoTrading">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Retourner un dataframe OHLCV des tickers Binance à partir de CCTX">
+	<meta name="twitter:description" content="Petit tip du jour de minutes. Voici comment convertir les données OHLCV de Binance obtenues grâce à CCTX en dataframe.
 import ccxt import calendar from datetime import datetime import pandas as pd import numpy as np from typing import List binance = ccxt.binance() def min_ohlcv(dt: datetime, pair: str, limit: int) -&gt; list: # UTC native object since = calendar.timegm(dt.utctimetuple()) * 1000 ohlcv1 = binance.fetch_ohlcv( symbol=pair, timeframe=&#34;1m&#34;, since=since, limit=limit ) ohlcv2 = binance.fetch_ohlcv( symbol=pair, timeframe=&#34;1m&#34;, since=since, limit=limit ) ohlcv = ohlcv1 &#43; ohlcv2 return ohlcv def ohlcv(dt: List[str], pair: str, period: str = &#34;1d&#34;) -&gt; pd.DataFrame: ohlcv = [] limit = 1000 if period == &#34;1m&#34;: limit = 720 elif period == &#34;1d&#34;: limit = 365 elif period == &#34;1h&#34;: limit = 24 elif period == &#34;5m&#34;: limit = 288 for i in dt: start_dt = datetime.strptime(i, &#34;%Y%m%d&#34;) since = calendar.timegm(start_dt.utctimetuple()) * 1000 if period == &#34;1m&#34;: ohlcv.extend(min_ohlcv(start_dt, pair, limit)) else: ohlcv.extend( binance.fetch_ohlcv( symbol=pair, timeframe=period, since=since, limit=limit ) ) df = pd.DataFrame( ohlcv, columns=[&#34;Date&#34;, &#34;Open&#34;, &#34;High&#34;, &#34;Low&#34;, &#34;Close&#34;, &#34;Volume&#34;], ) df[&#34;Date&#34;] = [ datetime.fromtimestamp(float(time) / 1000) for time in df[&#34;Date&#34;] ] df[&#34;Open&#34;] = df[&#34;Open&#34;].astype(np.float64) df[&#34;High&#34;] = df[&#34;High&#34;].astype(np.float64) df[&#34;Low&#34;] = df[&#34;Low&#34;].astype(np.float64) df[&#34;Close&#34;] = df[&#34;Close&#34;].astype(np.float64) df[&#34;Volume&#34;] = df[&#34;Volume&#34;].astype(np.float64) df.set_index(&#34;Date&#34;, inplace=True) return df dt = [&#34;20190101&#34;, &#34;20200101&#34;] df = ohlcv(dt, &#34;BTC/USDT&#34;, &#34;1m&#34;) print(df.head()) Résultat:">
 
 
@@ -338,7 +338,7 @@ Date
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 

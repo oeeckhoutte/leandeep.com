@@ -79,7 +79,7 @@ kubectl api-resources --namespaced=false Switcher de namespace
 
 
 
-<link rel="stylesheet" href="https://leandeep.com/main.min.9e1065a63a0cfa1a5ff3117ad92d3ed7a35573a41501a751f3c477c3c663201e.css">
+<link rel="stylesheet" href="https://leandeep.com/main.min.a73e0701f1e0bf082959db2b69c5f7fa141969fb0b013ee78350390e1e503b94.css">
 
 
 
@@ -94,22 +94,22 @@ kubectl api-resources --namespaced=false Switcher de namespace
     <meta name="theme-color" content="#252627">
 
 
-  <meta itemprop="name" content="Commandes utiles Kubernetes">
-  <meta itemprop="description" content="Commandes propres à Kubernetes Créer un namespace
+	<meta itemprop="name" content="Commandes utiles Kubernetes">
+	<meta itemprop="description" content="Commandes propres à Kubernetes Créer un namespace
 kubectl create ns &lt;new-namespace&gt; Lister tous les types de ressources disponibles sur le cluster
 kubectl api-resources Savoir si une ressource appartient à un namespace
 kubectl api-resources --namespaced=true Savoir si une ressource appartient PAS à un namespace
 kubectl api-resources --namespaced=false Switcher de namespace
 # Install kubens with the following command: # Sur Mac: brew install kubectx # Sur Linux (les 3 commandes qui suivent): # sudo git clone https://github.com/ahmetb/kubectx /opt/kubectx # sudo ln -s /opt/kubectx/kubectx /usr/local/bin/kubectx # sudo ln -s /opt/kubectx/kubens /usr/local/bin/kubens kubens &lt;namespace&gt; # Enregistre de manière permanente le namespace pour toutes les commandes kubectl suivantes dans ce contexte kubectl config set-context --current --namespace=NOM_DU_NAMESPACE Connaître le cluster dans lequel on se situe">
-  <meta itemprop="datePublished" content="2019-03-08T17:08:00+00:00">
-  <meta itemprop="dateModified" content="2019-03-08T17:08:00+00:00">
-  <meta itemprop="wordCount" content="1199">
-  <meta itemprop="image" content="https://leandeep.com/">
-  <meta itemprop="keywords" content="Kubernetes,AWS EKS">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://leandeep.com/">
-  <meta name="twitter:title" content="Commandes utiles Kubernetes">
-  <meta name="twitter:description" content="Commandes propres à Kubernetes Créer un namespace
+	<meta itemprop="datePublished" content="2019-03-08T17:08:00+00:00">
+	<meta itemprop="dateModified" content="2019-03-08T17:08:00+00:00">
+	<meta itemprop="wordCount" content="1199">
+	<meta itemprop="image" content="https://leandeep.com/">
+	<meta itemprop="keywords" content="Kubernetes,AWS EKS">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://leandeep.com/">
+	<meta name="twitter:title" content="Commandes utiles Kubernetes">
+	<meta name="twitter:description" content="Commandes propres à Kubernetes Créer un namespace
 kubectl create ns &lt;new-namespace&gt; Lister tous les types de ressources disponibles sur le cluster
 kubectl api-resources Savoir si une ressource appartient à un namespace
 kubectl api-resources --namespaced=true Savoir si une ressource appartient PAS à un namespace
@@ -323,7 +323,8 @@ kubectl describe nodes
 <p><strong>Voir un &ldquo;disk pressure&rdquo;</strong></p>
 <pre tabindex="0"><code>kubectl describe nodes 2&gt;&amp;1 | grep -i Disk
 </code></pre><blockquote>
-<p>Configurer le trigger diskPressure (et autres) sur le <a href="https://fr.wikipedia.org/wiki/Kubernetes#Kubelet">kubelet</a> (et donc les events pour &ldquo;evicter&rdquo; les pods) lors de l&rsquo;installation d&rsquo;un cluster k8s avec le flag <code>--eviction-hard&quot;: &quot;memory.available&lt;100Mi,nodefs.available&lt;10%,nodefs.inodesFree&lt;5%</code>. <a href="https://kubernetes.io/docs/tasks/administer-cluster/out-of-resource/">More here</a></p></blockquote>
+<p>Configurer le trigger diskPressure (et autres) sur le <a href="https://fr.wikipedia.org/wiki/Kubernetes#Kubelet">kubelet</a> (et donc les events pour &ldquo;evicter&rdquo; les pods) lors de l&rsquo;installation d&rsquo;un cluster k8s avec le flag <code>--eviction-hard&quot;: &quot;memory.available&lt;100Mi,nodefs.available&lt;10%,nodefs.inodesFree&lt;5%</code>. <a href="https://kubernetes.io/docs/tasks/administer-cluster/out-of-resource/">More here</a></p>
+</blockquote>
 <br/>
 <p><strong>Voir la consommation cpu et memory des pods les plus gourmands</strong></p>
 <pre tabindex="0"><code>kubectl top pods
@@ -386,7 +387,8 @@ kubectl create secret tls ${CERT_NAME} --key ${KEY_FILE} --cert ${CERT_FILE}
 </code></pre><br/>
 <p><strong>Scaler UP or Down un deployment/statefulset</strong></p>
 <blockquote>
-<p>Pour restart un pod avec un PVC c&rsquo;est idéal. Fonctionne bcp mieux qu&rsquo;un <code>kubectl edit ...</code> avec modification du <code>replicas</code>.</p></blockquote>
+<p>Pour restart un pod avec un PVC c&rsquo;est idéal. Fonctionne bcp mieux qu&rsquo;un <code>kubectl edit ...</code> avec modification du <code>replicas</code>.</p>
+</blockquote>
 <pre tabindex="0"><code>kubectl scale statefulset statefulset_name --replicas=0
 kubectl scale statefulset statefulset_name --replicas=1
 kubectl scale deployment deployment_name --replicas=0
@@ -422,7 +424,8 @@ spec:
     containers:
     [...]
 </code></pre><blockquote>
-<p>Plus d&rsquo;infos <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/">ici</a>:</p></blockquote>
+<p>Plus d&rsquo;infos <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/">ici</a>:</p>
+</blockquote>
 <br/>
 <p><strong>Liveness Probe sur job always running (no endpoint)</strong></p>
 <pre tabindex="0"><code>apiVersion: apps/v1
@@ -460,7 +463,8 @@ export KUBECONFIG=~/.kube/config-&lt;of-your-cluster&gt;
 </code></pre><br/>
 <p><strong>Démarrer un pod Ubuntu pour debug</strong></p>
 <blockquote>
-<p>Pour tester le réseau, services&hellip;</p></blockquote>
+<p>Pour tester le réseau, services&hellip;</p>
+</blockquote>
 <pre tabindex="0"><code>kubectl run -it --rm debug-pod --image=mcr.microsoft.com/aks/fundamental/base-ubuntu:v0.0.11
 # apt install iputils-ping
 </code></pre><br/>
@@ -588,7 +592,7 @@ az ad sp credential list --id $SP_ID --query &#34;[].endDate&#34; -o tsv
 
 
 
-<script type="text/javascript" src="https://leandeep.com/bundle.min.cca95202fd7f851ba2dc5ae58437e513ae0502a14e1f0665478519a2a49e4e20d9d09eba7e6e9332889abd90be87e499c3bff5480b413d5302c1680374f168c7.js" integrity="sha512-zKlSAv1/hRui3FrlhDflE64FAqFOHwZlR4UZoqSeTiDZ0J66fm6TMoiavZC&#43;h&#43;SZw7/1SAtBPVMCwWgDdPFoxw=="></script>
+<script type="text/javascript" src="https://leandeep.com/bundle.min.0bad974a8698b56535b86a47485c7b69ea25b0ed464d1ed1df81be56eaa9315c1ad6f450364df206efe4518eff45d70478c09250baa415669e52aee3a9f74ada.js" integrity="sha512-C62XSoaYtWU1uGpHSFx7aeolsO1GTR7R34G&#43;VuqpMVwa1vRQNk3yBu/kUY7/RdcEeMCSULqkFWaeUq7jqfdK2g=="></script>
 
 
 
