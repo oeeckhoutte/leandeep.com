@@ -2,14 +2,19 @@
 
 - Canonical URL: https://leandeep.com/et-vous-quels-sont-vos-projets-pour-2027/
 - Author: Olivier Eeckhoutte
-- Published: 2026-12-24T08:03:02+02:00
-- Updated: 2026-12-24T08:03:02+02:00
+- Published: 2026-12-26T08:03:02+02:00
+- Updated: 2026-12-26T08:03:02+02:00
 - Language: fr
 - Tags: Projects
 - License: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)
 
 
-Tous les ans je me fixe des objectifs professionnels et je les partage sur ce blog. Cette année, je vais me focaliser sur un seul et unique side-projet de robotique et IA au moins jusqu'à septembre. L'objectif est de construire un drône bateau autonome (**Unmanned Surface Vehicle**) avec suffisament de puissance pour tracter une personne.
+Tous les ans je me fixe des objectifs professionnels et je les partage sur ce blog. Cette année, je vais me focaliser sur seulement **deux side-projets de robotique et d'IA**.
+
+
+# AI Drône boat
+
+L'objectif est de construire un drône bateau autonome (**Unmanned Surface Vehicle**) avec suffisament de puissance pour tracter une personne.
 
 <br/>
 
@@ -50,3 +55,9 @@ Faire fonctionner un système réel, avec ses capteurs bruités, ses pannes et s
 
 Et enfin, pourquoi ce projet ? Tout simplement parce que c'est cool !
 
+<br/>
+
+# AI everywhere
+
+- Continuer sur le AI-DLC mais apporter plus de rigueur encore. J'ai énormément travaillé ces sujets en 2026 et je veux qu'en 2027, les logiciels, sites, apps, workflows, automations... que je constuis soient parfaitement réutilisables et réexploitable dans 1 an ou plus sans aucun friction. Mon AI-DLC doit aussi être token unlimited et totalement agnostique des AI Labs.
+- Orchestration de process AI documentés et versionnés. J'ai pris l'habitude d'orchestrer beaucoup de tâches récurrentes (signaux boursier, analyse de rapport de fonds d'investissement, événements autour de chez moi, tâches admin,...). L'idée c'est de tout structurer, industrialiser, organiser davantage et être encore une fois totalement agnostique des fournisseurs AI. Je dois être souverain également.
