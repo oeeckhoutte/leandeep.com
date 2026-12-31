@@ -12,9 +12,16 @@
 			<copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
 		
 		
-			<lastBuildDate>Thu, 31 Dec 2026 11:08:03 +0200</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 12:08:03 +0200</lastBuildDate>
 		
 			<atom:link href="https://leandeep.com/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Activer SSH sur Synology et accéder au data des packages customs</title>
+				<link>https://leandeep.com/activer-ssh-sur-synology-et-acc%C3%A9der-au-data-des-packages-customs/</link>
+				<pubDate>Thu, 31 Dec 2026 12:08:03 +0200</pubDate>
+				<guid>https://leandeep.com/activer-ssh-sur-synology-et-acc%C3%A9der-au-data-des-packages-customs/</guid>
+				<description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;&#xA;&lt;p&gt;Voici un conseil rapide pour activer et désactiver SSH sur son Synology. Cela peut être utilise pour temporairement exécuter un gros script de backup pour récupérer les data des packages SPK. ⁠&lt;/p&gt;&#xA;&lt;br/&gt;&#xA;&lt;h2 id=&#34;procédure&#34;&gt;Procédure&lt;/h2&gt;&#xA;&lt;p&gt;Depuis le Terminal de votre Mac, via SSH:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;Dans DSM, ouvrez Panneau de configuration &amp;gt; Terminal et SNMP &amp;gt; Terminal, activez SSH sur le port 22, puis appliquez. Documentation Synology&lt;/li&gt;&#xA;&lt;li&gt;Dans le Terminal du Mac, connectez-vous avec un compte administrateur DSM:&#xA;&lt;code&gt;ssh -p 22 votre_compte_DSM@192.168.1.2&lt;/code&gt;&#xA;Remplacez votre_compte_DSM par votre identifiant DSM et saisissez son mot de passe.&lt;/li&gt;&#xA;&lt;li&gt;Pour explorer le dossier:&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;sudo -i&#xA;cd /var/packages/Memoria/var/data/objects/&#xA;ls -lah&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;blockquote&gt;&#xA;&lt;p&gt;sudo demande à nouveau le mot de passe DSM.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
 			<item>
 				<title>Augmenter la taille du disque dans une VM Synology</title>
 				<link>https://leandeep.com/augmenter-la-taille-du-disque-dans-une-vm-synology/</link>
@@ -77,13 +84,6 @@
 				<pubDate>Thu, 07 May 2026 19:15:00 +0000</pubDate>
 				<guid>https://leandeep.com/pr%C3%A9sentation-du-rag-open-source-surfsense/</guid>
 				<description>&lt;div class=&#34;mermaid&#34;&gt;flowchart TD&#xA;  A[SurfSense : Assistant IA gratuit et open source] --&gt; B[1. SurfSense vs Google NotebookLM]&#xA;  A --&gt; C[2. Fonctionnalités clés et mises à jour de SurfSense]&#xA;  A --&gt; D[3. Accès et installation de SurfSense]&#xA;  B --&gt; B1[Contrôle et confidentialité]&#xA;  B --&gt; B2[Flexibilité des modèles]&#xA;  C --&gt; C1[Intégration des sources de connaissance]&#xA;  C --&gt; C2[Système d&#39;agents dynamiques]&#xA;  D --&gt; D1[Options d&#39;installation]&#xA;  D --&gt; D2[Prérequis essentiels]&lt;/div&gt;&#xA;&lt;br/&gt;&#xA;&lt;h2 id=&#34;surfsense-vs-google-notebooklm&#34;&gt;SurfSense vs Google NotebookLM&lt;/h2&gt;&#xA;&lt;h3 id=&#34;le-besoin-dune-alternative-open-source&#34;&gt;Le besoin d&amp;rsquo;une alternative open source&lt;/h3&gt;&#xA;&lt;p&gt;Bien que Google NotebookLM soit populaire pour l&amp;rsquo;interaction avec les documents, l&amp;rsquo;outil open source &lt;strong&gt;SurfSense&lt;/strong&gt; offre un plus grand contrôle, une personnalisation accrue et une confidentialité des données supérieure.&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>Claude code with Private AI</title>
-				<link>https://leandeep.com/claude-code-with-private-ai/</link>
-				<pubDate>Tue, 05 May 2026 07:15:00 +0000</pubDate>
-				<guid>https://leandeep.com/claude-code-with-private-ai/</guid>
-				<description>&lt;p&gt;In this article we are going to see how to use Claude code with our own private models Gemma4, Qwen3, GPT OSS 120 or uncensored ones.&lt;/p&gt;&#xA;&lt;br/&gt;&#xA;&lt;h2 id=&#34;prerequisites&#34;&gt;Prerequisites&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;LM Studio installed wherever you want&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;br/&gt;&#xA;&lt;h2 id=&#34;installation&#34;&gt;Installation&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Install Claude Code&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;curl -fsSL https://claude.ai/install.sh | bash&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;br/&gt;&#xA;&lt;p&gt;&lt;strong&gt;Configuration&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;Create a new file under &lt;code&gt;~/.claude/lmstudio.private-ai-server.json&lt;/code&gt; and add the following content:&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;{&#xA;  &amp;#34;env&amp;#34;: {&#xA;    &amp;#34;ANTHROPIC_BASE_URL&amp;#34;: &amp;#34;http://127.0.0.1:1234/&amp;#34;,&#xA;    &amp;#34;ANTHROPIC_AUTH_TOKEN&amp;#34;: &amp;#34;dummy&amp;#34;,&#xA;    &amp;#34;API_TIMEOUT _MS&amp;#34;: &amp;#34;3000000&amp;#34;,&#xA;    &amp;#34;CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC&amp;#34;: 1,&#xA;    &amp;#34;ANTHROPIC_MODEL&amp;#34;: &amp;#34;default_model&amp;#34;,&#xA;    &amp;#34;ANTHROPIC_SMALL_FAST_MODEL&amp;#34;: &amp;#34;default_model&amp;#34;,&#xA;    &amp;#34;ANTHROPIC_DEFAULT_SONNET_MODEL&amp;#34;: &amp;#34;default_model&amp;#34;,&#xA;    &amp;#34;ANTHROPIC_DEFAULT_OPUS_MODEL&amp;#34;: &amp;#34;default_model&amp;#34;,&#xA;    &amp;#34;ANTHROPIC_DEFAULT_HAIKU_MODEL&amp;#34;: &amp;#34;default_model&amp;#34;&#xA;  }&#xA;}&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;br/&gt;&#xA;&lt;h2 id=&#34;test&#34;&gt;Test&lt;/h2&gt;&#xA;&lt;p&gt;Load a huge thinking Open Source model in LM Studio and set the context to the maximum limit. Then run the following command in your app repository &lt;code&gt;claude --settings ~/.claude/lmstudio.private-ai-server.json&lt;/code&gt;. And finally select &lt;code&gt;default_model&lt;/code&gt; using /model command after claude has started.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>

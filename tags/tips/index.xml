@@ -12,9 +12,16 @@
 			<copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
 		
 		
-			<lastBuildDate>Thu, 31 Dec 2026 11:08:03 +0200</lastBuildDate>
+			<lastBuildDate>Thu, 31 Dec 2026 12:08:03 +0200</lastBuildDate>
 		
 			<atom:link href="https://leandeep.com/tags/tips/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Activer SSH sur Synology et accéder au data des packages customs</title>
+				<link>https://leandeep.com/activer-ssh-sur-synology-et-acc%C3%A9der-au-data-des-packages-customs/</link>
+				<pubDate>Thu, 31 Dec 2026 12:08:03 +0200</pubDate>
+				<guid>https://leandeep.com/activer-ssh-sur-synology-et-acc%C3%A9der-au-data-des-packages-customs/</guid>
+				<description>&lt;h2 id=&#34;introduction&#34;&gt;Introduction&lt;/h2&gt;&#xA;&lt;p&gt;Voici un conseil rapide pour activer et désactiver SSH sur son Synology. Cela peut être utilise pour temporairement exécuter un gros script de backup pour récupérer les data des packages SPK. ⁠&lt;/p&gt;&#xA;&lt;br/&gt;&#xA;&lt;h2 id=&#34;procédure&#34;&gt;Procédure&lt;/h2&gt;&#xA;&lt;p&gt;Depuis le Terminal de votre Mac, via SSH:&lt;/p&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;Dans DSM, ouvrez Panneau de configuration &amp;gt; Terminal et SNMP &amp;gt; Terminal, activez SSH sur le port 22, puis appliquez. Documentation Synology&lt;/li&gt;&#xA;&lt;li&gt;Dans le Terminal du Mac, connectez-vous avec un compte administrateur DSM:&#xA;&lt;code&gt;ssh -p 22 votre_compte_DSM@192.168.1.2&lt;/code&gt;&#xA;Remplacez votre_compte_DSM par votre identifiant DSM et saisissez son mot de passe.&lt;/li&gt;&#xA;&lt;li&gt;Pour explorer le dossier:&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;sudo -i&#xA;cd /var/packages/Memoria/var/data/objects/&#xA;ls -lah&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;blockquote&gt;&#xA;&lt;p&gt;sudo demande à nouveau le mot de passe DSM.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ol&gt;</description>
+			</item>
 			<item>
 				<title>Augmenter la taille du disque dans une VM Synology</title>
 				<link>https://leandeep.com/augmenter-la-taille-du-disque-dans-une-vm-synology/</link>
@@ -77,13 +84,6 @@
 				<pubDate>Fri, 28 Mar 2025 09:49:00 +0200</pubDate>
 				<guid>https://leandeep.com/installer-arduino-cli-ubuntu-22/</guid>
 				<description>&lt;p&gt;Dans ce nouvel article très court, nous allons voir comment créer un projet Arduino, le compiler et le déployer sur un ESP en ligne de commande.&lt;/p&gt;&#xA;&lt;br/&gt;&#xA;&lt;h2 id=&#34;installation&#34;&gt;Installation&lt;/h2&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;mkdir -p ~/local/bin&#xA;curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=~/local/bin sh&#xA;echo &amp;#39;export PATH=&amp;#34;$HOME/local/bin:$PATH&amp;#34;&amp;#39; &amp;gt;&amp;gt; ~/.bashrc&#xA;source ~/.bashrc&#xA;arduino-cli version&#xA;&#xA;&#xA;arduino-cli core update-index&#xA;arduino-cli core install esp32:esp32&#xA;arduino-cli sketch new mon_projet_esp32_arduino&#xA;arduino-cli compile --fqbn esp32:esp32:esp32 mon_projet_esp32_arduino&#xA;arduino-cli upload -p /dev/ttyUSB0 --fqbn esp32:esp32:esp32 mon_projet_esp32_arduino&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;br/&gt;&#xA;&lt;h2 id=&#34;test&#34;&gt;Test&lt;/h2&gt;&#xA;&lt;p&gt;Ouvrir le projet Arduino mon_projet_esp32_arduino et modifier le fichier .ino.&#xA;Insérer le code suivant:&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>Installer quickemu sur Ubuntu 22.04</title>
-				<link>https://leandeep.com/installer-quickemu-sur-ubuntu-22.04/</link>
-				<pubDate>Fri, 07 Feb 2025 07:32:00 +0200</pubDate>
-				<guid>https://leandeep.com/installer-quickemu-sur-ubuntu-22.04/</guid>
-				<description>&lt;p&gt;Dans cet article, nous allons voir comment installer Quickemu sur Ubuntu 22.04 pour créer des VM sur Ubuntu.&lt;/p&gt;&#xA;&lt;br/&gt;&#xA;&lt;p&gt;&lt;strong&gt;Installation de quickemu&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;# check if python3 is installed &#xA;# python3 --version&#xA;# sudo apt install python3 # si nécessaire&#xA;sudo apt install qemu bash coreutils ovmf grep jq lsb procps genisoimage usbutils util-linux sed spice-client-gtk swtpm wget xdg-user-dirs zsync unzip&#xA;&#xA;sudo apt-add-repository ppa:flexiondotorg/quickemu&#xA;sudo apt update&#xA;sudo apt install quickemu&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;br/&gt;&#xA;&lt;p&gt;&lt;strong&gt;Installation du GUI&lt;/strong&gt;&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>
