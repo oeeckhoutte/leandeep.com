@@ -2,8 +2,8 @@
 
 - Canonical URL: https://leandeep.com/et-vous-quels-sont-vos-projets-pour-2027/
 - Author: Olivier Eeckhoutte
-- Published: 2026-12-26T08:03:02+02:00
-- Updated: 2026-12-26T08:03:02+02:00
+- Published: 2027-01-01T00:03:02+01:00
+- Updated: 2027-01-01T00:03:02+01:00
 - Language: fr
 - Tags: Projects
 - License: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)

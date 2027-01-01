@@ -22,7 +22,7 @@ Depuis le Terminal de votre Mac, via SSH:
 
 1. Dans DSM, ouvrez Panneau de configuration > Terminal et SNMP > Terminal, activez SSH sur le port 22, puis appliquez. Documentation Synology
 2. Dans le Terminal du Mac, connectez-vous avec un compte administrateur DSM:
-   `ssh -p 22 votre_compte_DSM@192.168.1.2`
+   `ssh -p 22 votre_compte_DSM@x.x.x.x`
    Remplacez votre_compte_DSM par votre identifiant DSM et saisissez son mot de passe.
 3. Pour explorer le dossier:
    ```
